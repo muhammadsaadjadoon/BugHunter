@@ -1,0 +1,25 @@
+import { useCallback, useEffect, useState } from 'react'
+import { ChevronLeft, ChevronRight, Download, Trash2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ago, api, nice, num, pct, plural, show, type Batch, type FullBatch } from '../api'
+import { useDesk, useSession } from '../session'
+import { Curve } from '../parts/charts'
+import { Card, Drop, Seg } from '../parts/ui'
+
+export default function Use() {
+  const { p, r } = useDesk(), { toast, user } = useSession(), [list, setList] = useState<Batch[]>([]), [open, setOpen] = useState<number | null>(null), [b, setB] = useState<FullBatch | null>(null), [skip, setSkip] = useState(0), [only, setOnly] = useState<'all' | 'warned'>('all'), [busy, setBusy] = useState(''), [share, setShare] = useState(0.8)
+  const load = useCallback(() => api.batches(p.id).then((x) => { setList(x); return x }, () => []), [p.id]), keep = r.sealed.keep.find((k) => k.share === share)!
+  useEffect(() => { load().then((x) => setOpen((o) => o ?? x[0]?.id ?? null)) }, [load])
+  useEffect(() => { if (!open) { setB(null); return } let on = true; api.batch(open, skip, only === 'warned').then((x) => { if (on) setB(x) }, () => undefined); return () => { on = false } }, [open, skip, only])
+  const send = async (f: File) => { setBusy(`Reading ${f.name}`); try { const x = await api.predict(p.id, f); await load(); setSkip(0); setOnly('all'); setOpen(x.id) } catch (e) { toast((e as Error).message, true) } setBusy('') }
+  const code = `import requests\n\nr = requests.post(\n    "${location.origin}/api/v1/projects/${p.id}/predict",\n    headers={"Authorization": "Bearer YOUR_KEY"},\n    json={"rows": [{${r.columns.slice(0, 2).map((c) => `"${c}": ...`).join(', ')}${r.columns.length > 2 ? ', ...' : ''}}]},\n).json()\nfor row in r["results"]:\n    print(row["answer"], row["sure"], row["warning"])`
+  return (
+    <>
+      <div className="two"><Card title="Predict new rows" text={`The repaired model answers: ${r.recipe_text.join(', ').toLowerCase()}. A warning marks close calls, unusual rows, and weak spots that the model does not know.`}><Drop small busy={busy} text="The same columns as your first file. The outcome can be missing." onFile={send} /></Card>
+        <Card title="How many cases should a person decide?" text="The model keeps the cases in which it is most sure. Measured on sealed rows."><Curve name="Right answers by share of rows that the model decides" x={(v) => pct(v)} xName="Cases that the model decides alone" flip lines={[{ key: 'new', name: 'Right', points: [...r.sealed.keep].map((k) => [k.share, k.right]) }]} height={200} mark={share} /><Seg name="Share" value={String(share)} options={[['1', 'All'], ['0.9', '90%'], ['0.8', '80%'], ['0.7', '70%'], ['0.5', 'Half']]} onPick={(v) => setShare(Number(v))} /><p>{share === 1 ? `The model decides everything and is right in ${pct(keep.right, 1)}.` : `A person decides ${pct(1 - share)}. On the other ${pct(share)} the model is right in ${pct(keep.right, 1)}.`}</p></Card></div>
+      {list.length > 0 && <Card title="Predicted rows" className="flush" aside={<div className="row"><label className="inline">File<select value={open ?? ''} onChange={(e) => { setOpen(Number(e.target.value)); setSkip(0) }}>{list.map((x) => <option key={x.id} value={x.id}>{x.name}, {ago(x.created)}</option>)}</select></label><Seg name="Show" value={only} options={[['all', 'All'], ['warned', 'With a warning']]} onPick={(v) => { setOnly(v); setSkip(0) }} />{open && <><a className="btn" href={`/api/batches/${open}/rows.csv`}><Download size={17} />Download</a><button type="button" className="icon" aria-label="Delete these rows" onClick={async () => { await api.dropBatch(open); const x = await load(); setOpen(x[0]?.id ?? null) }}><Trash2 size={17} /></button></>}</div>}>
+        {b && <><p className="line-in">{plural(b.rows, 'row')}: {Object.entries(b.info.counts).map(([k, n]) => `${num(n)} ${k}`).join(', ')}. {num(b.info.warned)} with a warning.</p><div className="table-box"><table className="list tight"><thead><tr>{b.columns.slice(0, 11).map((c) => <th key={c} scope="col">{nice(c)}</th>)}</tr></thead><tbody>{b.shown.map((v, i) => <tr key={i}>{v.slice(0, 11).map((x, j) => <td key={j} className={j === 1 ? 'strong' : j === 3 && x ? 'warn' : ''} title={j === 3 ? String(x ?? '') : undefined}>{j === 2 ? pct(Number(x)) : show(x)}</td>)}</tr>)}</tbody></table></div><div className="pager"><button type="button" className="btn slim" disabled={!skip} onClick={() => setSkip(Math.max(0, skip - 15))}><ChevronLeft size={16} />Back</button><span>{b.total ? `${num(skip + 1)} to ${num(Math.min(b.total, skip + 15))} of ${num(b.total)}` : 'No rows'}</span><button type="button" className="btn slim" disabled={skip + 15 >= b.total} onClick={() => setSkip(skip + 15)}>More<ChevronRight size={16} /></button></div></>}</Card>}
+      <Card title="From your own program" aside={!user!.key && <Link to="/account?tab=api" className="btn slim">Create an API key</Link>}><pre tabIndex={0}>{code}</pre></Card>
+    </>
+  )
+}
