@@ -1,0 +1,6311 @@
+{
+ "line": {
+  "jobs": {
+   "target": "run_time",
+   "classes": [
+    "fast",
+    "long",
+    "medium",
+    "very fast"
+   ],
+   "counts": [
+    1347,
+    259,
+    514,
+    2211
+   ],
+   "rows": 4331,
+   "work": 3031,
+   "sealed_rows": 1300,
+   "columns": [
+    "protocol",
+    "compounds",
+    "input_fields",
+    "iterations",
+    "num_pending",
+    "hour",
+    "day"
+   ],
+   "fair": false,
+   "family": "line",
+   "guess": 0.5103926096997691,
+   "score": 0.7142857142857143,
+   "mistakes": 866,
+   "each": [
+    0.6590668080593849,
+    0.5193370165745856,
+    0.19583333333333333,
+    0.8914027149321267
+   ],
+   "confusion": [
+    620,
+    8,
+    28,
+    287,
+    46,
+    93,
+    40,
+    2,
+    227,
+    22,
+    69,
+    42,
+    158,
+    1,
+    5,
+    1383
+   ],
+   "wall": {
+    "kind": "model",
+    "shared": 0.4295612009237875,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7142857142857143
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.7969317057076872
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.8208512042230287
+     }
+    ],
+    "curve": [
+     {
+      "rows": 363,
+      "seen": 0.7487603305785124,
+      "new": 0.6921807984163643
+     },
+     {
+      "rows": 727,
+      "seen": 0.7257221458046768,
+      "new": 0.6997690531177829
+     },
+     {
+      "rows": 1212,
+      "seen": 0.7315181518151815,
+      "new": 0.7093368525239195
+     },
+     {
+      "rows": 1818,
+      "seen": 0.7233223322332233,
+      "new": 0.7106565489937314
+     },
+     {
+      "rows": 2425,
+      "seen": 0.7231938008233814,
+      "new": 0.7142857142857143
+     }
+    ],
+    "double": {
+     "value": 0.0049488617617947876,
+     "low": -0.001987792807654239,
+     "high": 0.011877268228307489,
+     "sure": 0.895
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.6852523919498515
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.7142857142857143
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.7245133619267569
+     }
+    ],
+    "spread": 0.1065654899373144
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 44
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 0
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 0
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 357
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 19
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 179
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 153
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 114
+    }
+   ],
+   "bugs": [
+    {
+     "id": "model",
+     "kind": "model",
+     "title": "This kind of model is too weak",
+     "better": "Boosted trees",
+     "numbers": {
+      "rows": 3031,
+      "share": 1.0,
+      "wrong": 866,
+      "extra": 322.99999999999994
+     },
+     "fixes": [
+      "boost",
+      "forest",
+      "line",
+      "joint"
+     ],
+     "best_fix": "boost",
+     "worth": 322.99999999999994
+    },
+    {
+     "id": "class2",
+     "kind": "class",
+     "title": "\u201cmedium\u201d is often missed",
+     "class": 2,
+     "instead": "fast",
+     "numbers": {
+      "rows": 360,
+      "share": 0.11877268228307489,
+      "wrong": 290,
+      "error": 0.8041666666666667,
+      "rest": 0.21583676525645826,
+      "extra": 211.79876450767506,
+      "expected": 0.431830140689664,
+      "p": 2.4950269469589384e-119,
+      "z": 23.196058099054376
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "balance",
+     "worth": 211.79876450767506
+    },
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 532,
+      "share": 0.17551963048498845,
+      "wrong": 294,
+      "error": 0.5526315789473685,
+      "rest": 0.22889155662264907,
+      "extra": 172.22969187675073,
+      "expected": 0.5108155354053411,
+      "p": 3.224353385795624e-51,
+      "z": 15.00860778132135
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "pairs",
+     "worth": 172.22969187675073
+    },
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Compounds from 452 and input fields below 1,018",
+     "numbers": {
+      "rows": 529,
+      "share": 0.1745298581326295,
+      "wrong": 257,
+      "error": 0.48582230623818523,
+      "rest": 0.2434052757793765,
+      "extra": 128.2386091127098,
+      "expected": 0.39181798108232485,
+      "p": 1.7511221157948845e-29,
+      "z": 11.21346127201517
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "compounds",
+      "input_fields"
+     ],
+     "best_fix": "pairs",
+     "worth": 128.2386091127098
+    },
+    {
+     "id": "spot3",
+     "kind": "segment",
+     "title": "Num pending from 33",
+     "numbers": {
+      "rows": 308,
+      "share": 0.10161662817551963,
+      "wrong": 146,
+      "error": 0.4724025974025974,
+      "rest": 0.26459786999632756,
+      "extra": 64.0038560411311,
+      "expected": 0.3753175142107324,
+      "p": 9.914612445101958e-15,
+      "z": 7.6517306504291245
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "num_pending"
+     ],
+     "best_fix": "pairs",
+     "worth": 64.0038560411311
+    },
+    {
+     "id": "spot5",
+     "kind": "segment",
+     "title": "Input fields 132 to 430 and hour below 16.6",
+     "numbers": {
+      "rows": 577,
+      "share": 0.19036621577037283,
+      "wrong": 214,
+      "error": 0.3700173310225303,
+      "rest": 0.2658924205378973,
+      "extra": 60.08007334963325,
+      "expected": 0.3156320193551829,
+      "p": 3.150035840666264e-07,
+      "z": 4.981784059351859
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "input_fields",
+      "hour"
+     ],
+     "best_fix": "pairs",
+     "worth": 60.08007334963325
+    },
+    {
+     "id": "spot2",
+     "kind": "segment",
+     "title": "Protocol is H and input fields below 430",
+     "numbers": {
+      "rows": 147,
+      "share": 0.04849884526558892,
+      "wrong": 90,
+      "error": 0.608843537414966,
+      "rest": 0.26924410540915394,
+      "extra": 49.921116504854375,
+      "expected": 0.4848790729844113,
+      "p": 3.0405298489806687e-19,
+      "z": 8.890543729117626
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "protocol",
+      "input_fields"
+     ],
+     "best_fix": "pairs",
+     "worth": 49.921116504854375
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 53,
+      "share": 0.017485978225008247,
+      "wrong": 44,
+      "extra": 44.0
+     },
+     "where": {
+      "text": "compounds 98 to 226 and input fields 430 to 1,018",
+      "rows": 180,
+      "share": 0.059386341141537444,
+      "wrong": 11,
+      "error": 0.06111111111111111,
+      "rest": 0.014731673097158891,
+      "extra": 8.348298842511399,
+      "expected": 0.06111111111111111,
+      "p": 2.0703933907260136e-06,
+      "z": 4.60418780077559
+     },
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 44.0
+    },
+    {
+     "id": "class1",
+     "kind": "class",
+     "title": "\u201clong\u201d is often missed",
+     "class": 1,
+     "instead": "fast",
+     "numbers": {
+      "rows": 181,
+      "share": 0.05971626525899043,
+      "wrong": 87,
+      "error": 0.48066298342541436,
+      "rest": 0.2733333333333333,
+      "extra": 37.52666666666667,
+      "expected": 0.37532434654940666,
+      "p": 1.0670197326933947e-09,
+      "z": 5.987261185293391
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "balance",
+     "worth": 37.52666666666667
+    },
+    {
+     "id": "spot4",
+     "kind": "segment",
+     "title": "Protocol is M and input fields below 430",
+     "numbers": {
+      "rows": 108,
+      "share": 0.03563180468492247,
+      "wrong": 64,
+      "error": 0.5925925925925926,
+      "rest": 0.27437564146424903,
+      "extra": 34.3674307218611,
+      "expected": 0.41770415531622396,
+      "p": 3.2688486432319937e-13,
+      "z": 7.188771304141132
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "protocol",
+      "input_fields"
+     ],
+     "best_fix": "pairs",
+     "worth": 34.3674307218611
+    },
+    {
+     "id": "spot6",
+     "kind": "segment",
+     "title": "Protocol is A and hour below 18.2",
+     "numbers": {
+      "rows": 68,
+      "share": 0.022434839986803037,
+      "wrong": 38,
+      "error": 0.5514705882352942,
+      "rest": 0.2796152548093149,
+      "extra": 18.486162672966593,
+      "expected": 0.48009850367914036,
+      "p": 4.638093073233705e-07,
+      "z": 4.9064029364566535
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "protocol",
+      "hour"
+     ],
+     "best_fix": "pairs",
+     "worth": 18.486162672966593
+    }
+   ],
+   "fixes": [
+    {
+     "id": "boost",
+     "name": "Boosted trees",
+     "text": "Many small trees, each repairs the one before. Finds bent and combined rules.",
+     "change": {
+      "family": "boost"
+     },
+     "gain": {
+      "value": 0.10656548993731442,
+      "low": 0.09237462883536787,
+      "high": 0.12042642692180798,
+      "sure": 1.0
+     },
+     "repaired": 470,
+     "broken": 152,
+     "helps": "yes"
+    },
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": 0.08264599142197294,
+      "low": 0.06927994061365886,
+      "high": 0.09519135598812273,
+      "sure": 1.0
+     },
+     "repaired": 358,
+     "broken": 105,
+     "helps": "yes"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.09105905641702408,
+      "low": 0.07885186407126361,
+      "high": 0.10277136258660508,
+      "sure": 1.0
+     },
+     "repaired": 336,
+     "broken": 64,
+     "helps": "yes"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": -0.02903332233586275,
+      "low": -0.03794127350709337,
+      "high": -0.018801550643352035,
+      "sure": 0.0
+     },
+     "repaired": 79,
+     "broken": 167,
+     "helps": "no"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.01022764764104256,
+      "low": 0.0047797756516001315,
+      "high": 0.01583635763774332,
+      "sure": 1.0
+     },
+     "repaired": 69,
+     "broken": 35,
+     "helps": "yes"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.0028043549983503796,
+      "low": -0.0003299241174529858,
+      "high": 0.005773672055427252,
+      "sure": 0.951
+     },
+     "repaired": 23,
+     "broken": 14,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": 0.010557571758495546,
+      "low": 0.003625041240514682,
+      "high": 0.017815902342461234,
+      "sure": 0.999
+     },
+     "repaired": 101,
+     "broken": 66,
+     "helps": "yes"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": 0.009237875288683603,
+      "low": 0.003299241174529858,
+      "high": 0.015506433520290333,
+      "sure": 0.999
+     },
+     "repaired": 68,
+     "broken": 40,
+     "helps": "yes"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1",
+       "spot2",
+       "spot3",
+       "spot4",
+       "spot5",
+       "spot6"
+      ]
+     },
+     "gain": {
+      "value": -0.0029693170570768723,
+      "low": -0.012541240514681624,
+      "high": 0.006767568459254367,
+      "sure": 0.264
+     },
+     "repaired": 139,
+     "broken": 141,
+     "helps": "open"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": 0.006598482349059716,
+      "low": -0.0003340481689211479,
+      "high": 0.014351699109204884,
+      "sure": 0.962
+     },
+     "repaired": 78,
+     "broken": 63,
+     "helps": "open"
+    }
+   ],
+   "steps": [
+    {
+     "id": "boost",
+     "name": "Boosted trees",
+     "change": {
+      "family": "boost"
+     },
+     "gain": {
+      "value": 0.10656548993731442,
+      "low": 0.09237462883536787,
+      "high": 0.12042642692180798,
+      "sure": 1.0
+     },
+     "taken": true,
+     "score": 0.8208512042230287
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.0008248102936324645,
+      "low": -0.006763444407786209,
+      "high": 0.005443747937974266,
+      "sure": 0.384
+     },
+     "taken": false,
+     "score": 0.8200263939293962
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.017156054107555264,
+      "low": 0.009398713295941934,
+      "high": 0.024744308808973936,
+      "sure": 1.0
+     },
+     "taken": true,
+     "score": 0.838007258330584
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.003629165291982844,
+      "low": -0.01072253381722204,
+      "high": 0.0037982514021774956,
+      "sure": 0.153
+     },
+     "taken": false,
+     "score": 0.8343780930386011
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": -0.0049488617617947876,
+      "low": -0.008907951171230617,
+      "high": -0.0013196964698119432,
+      "sure": 0.002
+     },
+     "taken": false,
+     "score": 0.8330583965687892
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": -0.01649620587264929,
+      "low": -0.024744308808973936,
+      "high": -0.008738865061035965,
+      "sure": 0.0
+     },
+     "taken": false,
+     "score": 0.8215110524579347
+    }
+   ],
+   "recipe": {
+    "family": "boost",
+    "size": "deep"
+   },
+   "recipe_text": [
+    "Boosted trees",
+    "Large size"
+   ],
+   "left": [
+    {
+     "title": "protocol is M",
+     "numbers": {
+      "rows": 310,
+      "share": 0.1022764764104256,
+      "wrong": 90,
+      "error": 0.2903225806451613,
+      "rest": 0.14737228959941198,
+      "extra": 44.31459022418229,
+      "expected": 0.08816594901696413,
+      "p": 4.822834026940393e-11,
+      "z": 6.472402627756175
+     },
+     "blind": true
+    },
+    {
+     "title": "num pending from 33 and hour below 14.02",
+     "numbers": {
+      "rows": 145,
+      "share": 0.04783899703068294,
+      "wrong": 50,
+      "error": 0.3413793103448276,
+      "rest": 0.152979902979903,
+      "extra": 27.317914067914067,
+      "expected": 0.09517290390360376,
+      "p": 9.37757316442417e-10,
+      "z": 6.008237071792647
+     },
+     "blind": true
+    },
+    {
+     "title": "compounds from 997 and day is Wed",
+     "numbers": {
+      "rows": 89,
+      "share": 0.029363246453315738,
+      "wrong": 31,
+      "error": 0.34831460674157305,
+      "rest": 0.15635622025832766,
+      "extra": 17.084296397008842,
+      "expected": 0.11777466399087247,
+      "p": 6.414682788898366e-07,
+      "z": 4.842379163028695
+     },
+     "blind": true
+    },
+    {
+     "title": "compounds from 452 and hour 16.6 to 18.2",
+     "numbers": {
+      "rows": 98,
+      "share": 0.03233256351039261,
+      "wrong": 32,
+      "error": 0.33163265306122447,
+      "rest": 0.15632458233890215,
+      "extra": 17.18019093078759,
+      "expected": 0.12002802529639993,
+      "p": 1.7979355593027667e-06,
+      "z": 4.63346987205441
+     },
+     "blind": true
+    }
+   ],
+   "sealed": {
+    "rows": 1300,
+    "before": 0.7292307692307692,
+    "after": 0.8484615384615385,
+    "gain": {
+     "value": 0.11923076923076924,
+     "low": 0.09459615384615384,
+     "high": 0.14463461538461536,
+     "sure": 1.0
+    },
+    "repaired": 228,
+    "broken": 73,
+    "p": 1.0043448911832008e-19,
+    "same": false,
+    "groups": {
+     "class2": {
+      "rows": 154,
+      "before": 0.8116883116883117,
+      "after": 0.33766233766233766,
+      "rest": 0.1980802792321117,
+      "confirmed": true
+     },
+     "spot1": {
+      "rows": 226,
+      "before": 0.4601769911504425,
+      "after": 0.20353982300884954,
+      "rest": 0.2309124767225326,
+      "confirmed": true
+     },
+     "spot3": {
+      "rows": 132,
+      "before": 0.4242424242424242,
+      "after": 0.25757575757575757,
+      "rest": 0.2534246575342466,
+      "confirmed": true
+     },
+     "spot5": {
+      "rows": 260,
+      "before": 0.3423076923076923,
+      "after": 0.22307692307692306,
+      "rest": 0.2528846153846154,
+      "confirmed": true
+     },
+     "spot2": {
+      "rows": 60,
+      "before": 0.6,
+      "after": 0.21666666666666667,
+      "rest": 0.25483870967741934,
+      "confirmed": true
+     },
+     "class1": {
+      "rows": 78,
+      "before": 0.5384615384615384,
+      "after": 0.1923076923076923,
+      "rest": 0.25368248772504093,
+      "confirmed": true
+     },
+     "spot4": {
+      "rows": 51,
+      "before": 0.43137254901960786,
+      "after": 0.3137254901960784,
+      "rest": 0.2642113690952762,
+      "confirmed": true
+     },
+     "spot6": {
+      "rows": 19,
+      "before": 0.631578947368421,
+      "after": 0.1578947368421053,
+      "rest": 0.2654176424668228,
+      "confirmed": true
+     }
+    },
+    "each_before": [
+     0.6905940594059405,
+     0.46153846153846156,
+     0.18831168831168832,
+     0.9096385542168675
+    ],
+    "each_after": [
+     0.8044554455445545,
+     0.8076923076923077,
+     0.6623376623376623,
+     0.9231927710843374
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.8484615384615385
+     },
+     {
+      "share": 0.95,
+      "right": 0.8672064777327935
+     },
+     {
+      "share": 0.9,
+      "right": 0.8888888888888888
+     },
+     {
+      "share": 0.85,
+      "right": 0.9013574660633484
+     },
+     {
+      "share": 0.8,
+      "right": 0.9125
+     },
+     {
+      "share": 0.7,
+      "right": 0.933993399339934
+     },
+     {
+      "share": 0.6,
+      "right": 0.9474358974358974
+     },
+     {
+      "share": 0.5,
+      "right": 0.9676923076923077
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {},
+   "opened": 1
+  },
+  "credit": {
+   "target": "status",
+   "classes": [
+    "bad",
+    "good"
+   ],
+   "counts": [
+    1254,
+    3200
+   ],
+   "rows": 4454,
+   "work": 3117,
+   "sealed_rows": 1337,
+   "columns": [
+    "seniority",
+    "home",
+    "time",
+    "age",
+    "marital",
+    "records",
+    "job",
+    "expenses",
+    "income",
+    "assets",
+    "debt",
+    "amount",
+    "price"
+   ],
+   "fair": false,
+   "family": "line",
+   "guess": 0.7183188963747192,
+   "score": 0.7933910811677896,
+   "mistakes": 648,
+   "each": [
+    0.4766514806378132,
+    0.917597141581063
+   ],
+   "confusion": [
+    417,
+    461,
+    187,
+    2052
+   ],
+   "wall": {
+    "kind": "rows",
+    "shared": 0.6805555555555556,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7933910811677896
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.7868142444658325
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.7925890279114534
+     }
+    ],
+    "curve": [
+     {
+      "rows": 374,
+      "seen": 0.8115496552020758,
+      "new": 0.7773500160410651
+     },
+     {
+      "rows": 748,
+      "seen": 0.796413103393968,
+      "new": 0.7895412255373757
+     },
+     {
+      "rows": 1247,
+      "seen": 0.8007391093359215,
+      "new": 0.7828039781841514
+     },
+     {
+      "rows": 1870,
+      "seen": 0.7972836284667084,
+      "new": 0.7911453320500481
+     },
+     {
+      "rows": 2494,
+      "seen": 0.7998079626965124,
+      "new": 0.7921077959576516
+     }
+    ],
+    "double": {
+     "value": 0.00930381777350016,
+     "low": 0.002245749117741418,
+     "high": 0.016041065126724416,
+     "sure": 0.995
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.789701636188643
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.7933910811677896
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.7929098492139878
+     }
+    ],
+    "spread": 0.0
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 127
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 0
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 82
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 0
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 0
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 245
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 170
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 24
+    }
+   ],
+   "bugs": [
+    {
+     "id": "class0",
+     "kind": "class",
+     "title": "\u201cbad\u201d is often missed",
+     "class": 0,
+     "instead": "good",
+     "numbers": {
+      "rows": 878,
+      "share": 0.2816811036252807,
+      "wrong": 460,
+      "error": 0.5233485193621867,
+      "rest": 0.08240285841893702,
+      "extra": 387.1502903081732,
+      "expected": 0.2820458392707944,
+      "p": 5.257438950231263e-165,
+      "z": 27.3509734141258
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "cut",
+     "worth": 387.1502903081732
+    },
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Seniority below 12 and time from 36",
+     "numbers": {
+      "rows": 1939,
+      "share": 0.6220725056143728,
+      "wrong": 500,
+      "error": 0.2576070139247035,
+      "rest": 0.12266553480475383,
+      "extra": 261.6515280135823,
+      "expected": 0.2501507851858781,
+      "p": 9.203530783101642e-20,
+      "z": 9.022365680659517
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "seniority",
+      "time"
+     ],
+     "best_fix": "pairs",
+     "worth": 261.6515280135823
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 129,
+      "share": 0.04138594802694899,
+      "wrong": 127,
+      "extra": 127.0
+     },
+     "where": null,
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 127.0
+    },
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 414,
+      "share": 0.13282001924927817,
+      "wrong": 185,
+      "error": 0.4468599033816425,
+      "rest": 0.16981132075471697,
+      "extra": 114.69811320754718,
+      "expected": 0.44666506627682273,
+      "p": 9.58652727332898e-39,
+      "z": 12.965597499340246
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "pairs",
+     "worth": 114.69811320754718
+    },
+    {
+     "id": "spot3",
+     "kind": "segment",
+     "title": "Seniority from 2 and records is yes",
+     "numbers": {
+      "rows": 421,
+      "share": 0.13506576836701956,
+      "wrong": 127,
+      "error": 0.3016627078384798,
+      "rest": 0.19176557863501484,
+      "extra": 46.26669139465876,
+      "expected": 0.27993536434632466,
+      "p": 1.1114892318224978e-07,
+      "z": 5.1796539867563745
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "seniority",
+      "records"
+     ],
+     "best_fix": "pairs",
+     "worth": 46.26669139465876
+    },
+    {
+     "id": "gaps",
+     "kind": "gap",
+     "title": "Empty cells",
+     "gaps": [
+      {
+       "column": "income",
+       "rows": 271
+      },
+      {
+       "column": "assets",
+       "rows": 29
+      },
+      {
+       "column": "debt",
+       "rows": 12
+      }
+     ],
+     "numbers": {
+      "rows": 290,
+      "share": 0.0930381777350016,
+      "wrong": 88,
+      "error": 0.30517241379310345,
+      "rest": 0.19649805447470817,
+      "extra": 31.51556420233463,
+      "expected": 0.23248843394377297,
+      "p": 6.710141088216448e-06,
+      "z": 4.353137658497836
+     },
+     "fixes": [
+      "missing"
+     ],
+     "best_fix": "missing",
+     "worth": 31.51556420233463
+    },
+    {
+     "id": "spot2",
+     "kind": "segment",
+     "title": "Income is empty and amount below 1,000",
+     "numbers": {
+      "rows": 112,
+      "share": 0.03593198588386269,
+      "wrong": 50,
+      "error": 0.4419642857142857,
+      "rest": 0.1978369384359401,
+      "extra": 27.342262895174706,
+      "expected": 0.23736318859889063,
+      "p": 1.857233664461693e-10,
+      "z": 6.265577277999032
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "income",
+      "amount"
+     ],
+     "best_fix": "pairs",
+     "worth": 27.342262895174706
+    }
+   ],
+   "fixes": [
+    {
+     "id": "boost",
+     "name": "Boosted trees",
+     "text": "Many small trees, each repairs the one before. Finds bent and combined rules.",
+     "change": {
+      "family": "boost"
+     },
+     "gain": {
+      "value": -0.0008020532563362208,
+      "low": -0.010747513634905358,
+      "high": 0.009785049727301893,
+      "sure": 0.435
+     },
+     "repaired": 178,
+     "broken": 176,
+     "helps": "open"
+    },
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": -0.00657683670195701,
+      "low": -0.015567853705486044,
+      "high": 0.0025665704202759063,
+      "sure": 0.075
+     },
+     "repaired": 142,
+     "broken": 152,
+     "helps": "open"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.0036894449791466154,
+      "low": -0.0036894449791466154,
+      "high": 0.010907924286172602,
+      "sure": 0.82
+     },
+     "repaired": 112,
+     "broken": 92,
+     "helps": "open"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": -0.0036894449791466154,
+      "low": -0.009949470644850819,
+      "high": 0.0025665704202759063,
+      "sure": 0.106
+     },
+     "repaired": 57,
+     "broken": 64,
+     "helps": "open"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": -0.00048123195380173246,
+      "low": -0.0016041065126724415,
+      "high": 0.0006416426050689766,
+      "sure": 0.172
+     },
+     "repaired": 4,
+     "broken": 6,
+     "helps": "open"
+    },
+    {
+     "id": "missing",
+     "name": "Mark missing values",
+     "text": "An extra column says where a value is missing.",
+     "change": {
+      "missing": true,
+      "codes": false
+     },
+     "gain": {
+      "value": 0.007218479307025986,
+      "low": 0.001122874558870709,
+      "high": 0.013314084055181264,
+      "sure": 0.993
+     },
+     "repaired": 75,
+     "broken": 49,
+     "helps": "yes"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.0027269810715431506,
+      "low": -0.001122874558870709,
+      "high": 0.006737247353224254,
+      "sure": 0.889
+     },
+     "repaired": 35,
+     "broken": 29,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.012672441450112287,
+      "low": -0.021819858838626884,
+      "high": -0.003368623676612127,
+      "sure": 0.008
+     },
+     "repaired": 119,
+     "broken": 160,
+     "helps": "no"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.0008020532563362208,
+      "low": -0.004972730189284569,
+      "high": 0.002730991337824828,
+      "sure": 0.328
+     },
+     "repaired": 34,
+     "broken": 34,
+     "helps": "open"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1",
+       "spot2",
+       "spot3"
+      ]
+     },
+     "gain": {
+      "value": -0.0038498556304138597,
+      "low": -0.008822585819698428,
+      "high": 0.001122874558870709,
+      "sure": 0.058
+     },
+     "repaired": 33,
+     "broken": 45,
+     "helps": "open"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": -0.0025665704202759063,
+      "low": -0.005774783445620789,
+      "high": 0.001122874558870709,
+      "sure": 0.07
+     },
+     "repaired": 25,
+     "broken": 43,
+     "helps": "open"
+    }
+   ],
+   "steps": [
+    {
+     "id": "missing",
+     "name": "Mark missing values",
+     "change": {
+      "missing": true,
+      "codes": false
+     },
+     "gain": {
+      "value": 0.007218479307025986,
+      "low": 0.001122874558870709,
+      "high": 0.013314084055181264,
+      "sure": 0.993
+     },
+     "taken": true,
+     "score": 0.8006095604748156
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": -0.003368623676612127,
+      "low": -0.010266281681103625,
+      "high": 0.004010266281681104,
+      "sure": 0.187
+     },
+     "taken": false,
+     "score": 0.7972409367982034
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": -0.0009624639076034649,
+      "low": -0.005133140840551813,
+      "high": 0.003368623676612127,
+      "sure": 0.326
+     },
+     "taken": false,
+     "score": 0.7996470965672121
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": -0.006737247353224254,
+      "low": -0.01315367340391402,
+      "high": -0.00015640038498556668,
+      "sure": 0.02
+     },
+     "taken": false,
+     "score": 0.7938723131215912
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.0,
+      "low": -0.0011268848251523899,
+      "high": 0.0012832852101379532,
+      "sure": 0.441
+     },
+     "taken": false,
+     "score": 0.8006095604748156
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.003208213025344883,
+      "low": -0.007860121912094963,
+      "high": 0.0012832852101379532,
+      "sure": 0.084
+     },
+     "taken": false,
+     "score": 0.7974013474494707
+    }
+   ],
+   "recipe": {
+    "family": "line",
+    "size": "normal",
+    "missing": true,
+    "codes": false
+   },
+   "recipe_text": [
+    "Logistic regression",
+    "missing values marked"
+   ],
+   "left": [
+    {
+     "title": "seniority below 12 and time from 36",
+     "numbers": {
+      "rows": 1939,
+      "share": 0.6220725056143728,
+      "wrong": 482,
+      "error": 0.24832387828777722,
+      "rest": 0.11884550084889643,
+      "extra": 251.05857385398986,
+      "expected": 0.24073772479590164,
+      "p": 8.730122236450794e-19,
+      "z": 8.772590268067074
+     },
+     "blind": false
+    },
+    {
+     "title": "seniority from 2 and income is empty",
+     "numbers": {
+      "rows": 171,
+      "share": 0.0548604427333975,
+      "wrong": 63,
+      "error": 0.3684210526315789,
+      "rest": 0.18957909029192124,
+      "extra": 30.581975560081464,
+      "expected": 0.2658649962312171,
+      "p": 6.332193859218144e-09,
+      "z": 5.690532401224515
+     },
+     "blind": true
+    },
+    {
+     "title": "seniority from 2 and records is yes",
+     "numbers": {
+      "rows": 421,
+      "share": 0.13506576836701956,
+      "wrong": 126,
+      "error": 0.3004750593824228,
+      "rest": 0.1836053412462908,
+      "extra": 49.20215133531158,
+      "expected": 0.27252912938067203,
+      "p": 1.1904067620812382e-08,
+      "z": 5.581771270424841
+     },
+     "blind": false
+    }
+   ],
+   "sealed": {
+    "rows": 1337,
+    "before": 0.7958115183246073,
+    "after": 0.8085265519820494,
+    "gain": {
+     "value": 0.012715033657442034,
+     "low": 0.0014958863126402393,
+     "high": 0.02468212415856395,
+     "sure": 0.985
+    },
+    "repaired": 38,
+    "broken": 21,
+    "p": 0.036343179957053884,
+    "same": false,
+    "groups": {
+     "class0": {
+      "rows": 376,
+      "before": 0.5159574468085106,
+      "after": 0.5026595744680851,
+      "rest": 0.08220603537981269,
+      "confirmed": true
+     },
+     "spot1": {
+      "rows": 812,
+      "before": 0.24507389162561577,
+      "after": 0.2278325123152709,
+      "rest": 0.14095238095238094,
+      "confirmed": true
+     },
+     "spot3": {
+      "rows": 169,
+      "before": 0.31360946745562135,
+      "after": 0.272189349112426,
+      "rest": 0.18835616438356165,
+      "confirmed": true
+     },
+     "gaps": {
+      "rows": 124,
+      "before": 0.29032258064516125,
+      "after": 0.2338709677419355,
+      "rest": 0.1953833470733718,
+      "confirmed": true
+     },
+     "spot2": {
+      "rows": 40,
+      "before": 0.42500000000000004,
+      "after": 0.275,
+      "rest": 0.19737856592135697,
+      "confirmed": true
+     }
+    },
+    "each_before": [
+     0.48404255319148937,
+     0.9177939646201873
+    ],
+    "each_after": [
+     0.4973404255319149,
+     0.9302809573361083
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.8085265519820494
+     },
+     {
+      "share": 0.95,
+      "right": 0.8228346456692913
+     },
+     {
+      "share": 0.9,
+      "right": 0.8370739817123857
+     },
+     {
+      "share": 0.85,
+      "right": 0.8477112676056338
+     },
+     {
+      "share": 0.8,
+      "right": 0.8652946679139383
+     },
+     {
+      "share": 0.7,
+      "right": 0.8866310160427807
+     },
+     {
+      "share": 0.6,
+      "right": 0.9077306733167082
+     },
+     {
+      "share": 0.5,
+      "right": 0.9296407185628742
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {},
+   "opened": 1
+  },
+  "telecom": {
+   "target": "churn",
+   "classes": [
+    "No",
+    "Yes"
+   ],
+   "counts": [
+    5174,
+    1869
+   ],
+   "rows": 7043,
+   "work": 4930,
+   "sealed_rows": 2113,
+   "columns": [
+    "female",
+    "senior_citizen",
+    "partner",
+    "dependents",
+    "tenure",
+    "phone_service",
+    "multiple_lines",
+    "internet_service",
+    "online_security",
+    "online_backup",
+    "device_protection",
+    "tech_support",
+    "streaming_tv",
+    "streaming_movies",
+    "contract",
+    "paperless_billing",
+    "payment_method",
+    "monthly_charges",
+    "total_charges"
+   ],
+   "fair": false,
+   "family": "line",
+   "guess": 0.734685598377282,
+   "score": 0.7981744421906694,
+   "mistakes": 995,
+   "each": [
+    0.8930149088901159,
+    0.5355504587155964
+   ],
+   "confusion": [
+    3229,
+    393,
+    602,
+    706
+   ],
+   "wall": {
+    "kind": "columns",
+    "shared": 0.7788944723618091,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7981744421906694
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.7950304259634888
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.7925963488843814
+     }
+    ],
+    "curve": [
+     {
+      "rows": 591,
+      "seen": 0.8125211505922166,
+      "new": 0.7920892494929006
+     },
+     {
+      "rows": 1183,
+      "seen": 0.8054099746407438,
+      "new": 0.7935091277890467
+     },
+     {
+      "rows": 1972,
+      "seen": 0.8,
+      "new": 0.7981744421906694
+     },
+     {
+      "rows": 2958,
+      "seen": 0.7991886409736308,
+      "new": 0.7993914807302231
+     },
+     {
+      "rows": 3944,
+      "seen": 0.8023833671399594,
+      "new": 0.7981744421906694
+     }
+    ],
+    "double": {
+     "value": 0.0,
+     "low": -0.0044675456389452325,
+     "high": 0.004259634888438134,
+     "sure": 0.466
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.7987829614604463
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.7981744421906694
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.798580121703854
+     }
+    ],
+    "spread": 0.0
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 192
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 8
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 0
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 0
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 0
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 442
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 352
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 1
+    }
+   ],
+   "bugs": [
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Contract is Month-to-month",
+     "numbers": {
+      "rows": 2715,
+      "share": 0.550709939148073,
+      "wrong": 843,
+      "error": 0.3104972375690608,
+      "rest": 0.06862302483069978,
+      "extra": 656.6884875846501,
+      "expected": 0.30775566845693925,
+      "p": 1.2048481835590324e-98,
+      "z": 21.04751859916629
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "contract"
+     ],
+     "best_fix": "pairs",
+     "worth": 656.6884875846501
+    },
+    {
+     "id": "class1",
+     "kind": "class",
+     "title": "\u201cYes\u201d is often missed",
+     "class": 1,
+     "instead": "No",
+     "numbers": {
+      "rows": 1308,
+      "share": 0.2653144016227181,
+      "wrong": 608,
+      "error": 0.4644495412844037,
+      "rest": 0.10698509110988404,
+      "extra": 467.56350082827174,
+      "expected": 0.3166860737894669,
+      "p": 4.339553367482927e-168,
+      "z": 27.608988993809668
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "cut",
+     "worth": 467.56350082827174
+    },
+    {
+     "id": "spot2",
+     "kind": "segment",
+     "title": "Monthly charges from 70.55",
+     "numbers": {
+      "rows": 2467,
+      "share": 0.5004056795131846,
+      "wrong": 617,
+      "error": 0.2501013376570734,
+      "rest": 0.15347137637028013,
+      "extra": 238.38611449451892,
+      "expected": 0.24608475513770056,
+      "p": 1.429709814337843e-17,
+      "z": 8.45216831886131
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "monthly_charges"
+     ],
+     "best_fix": "pairs",
+     "worth": 238.38611449451892
+    },
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 773,
+      "share": 0.1567951318458418,
+      "wrong": 354,
+      "error": 0.4579560155239327,
+      "rest": 0.15419773875390907,
+      "extra": 234.8051479432283,
+      "expected": 0.44566359349771434,
+      "p": 1.761001410447978e-83,
+      "z": 19.32179324150472
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "pairs",
+     "worth": 234.8051479432283
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 192,
+      "share": 0.03894523326572008,
+      "wrong": 192,
+      "extra": 192.0
+     },
+     "where": {
+      "text": "streaming movies is Yes and contract is One year",
+      "rows": 480,
+      "share": 0.0973630831643002,
+      "wrong": 43,
+      "error": 0.08958333333333333,
+      "rest": 0.03348314606741573,
+      "extra": 26.92808988764045,
+      "expected": 0.08958333333333333,
+      "p": 7.905170153723813e-10,
+      "z": 6.035875209313625
+     },
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 192.0
+    },
+    {
+     "id": "twins",
+     "kind": "twin",
+     "title": "Same inputs, different answers",
+     "numbers": {
+      "rows": 20,
+      "share": 0.004056795131845842,
+      "wrong": 9,
+      "extra": 9.0
+     },
+     "fixes": [],
+     "best_fix": null,
+     "worth": 9.0
+    }
+   ],
+   "fixes": [
+    {
+     "id": "boost",
+     "name": "Boosted trees",
+     "text": "Many small trees, each repairs the one before. Finds bent and combined rules.",
+     "change": {
+      "family": "boost"
+     },
+     "gain": {
+      "value": -0.005578093306288032,
+      "low": -0.011871196754563895,
+      "high": 0.0007124746450304237,
+      "sure": 0.047
+     },
+     "repaired": 168,
+     "broken": 184,
+     "helps": "open"
+    },
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": -0.0031440162271805273,
+      "low": -0.009533468559837728,
+      "high": 0.0030425963488843813,
+      "sure": 0.144
+     },
+     "repaired": 151,
+     "broken": 165,
+     "helps": "open"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.00030425963488843813,
+      "low": -0.004870689655172414,
+      "high": 0.0055806288032454335,
+      "sure": 0.508
+     },
+     "repaired": 106,
+     "broken": 110,
+     "helps": "open"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": 0.0006085192697768763,
+      "low": -0.002434077079107505,
+      "high": 0.0037550709939148047,
+      "sure": 0.656
+     },
+     "repaired": 43,
+     "broken": 39,
+     "helps": "open"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.00040567951318458417,
+      "low": -0.0013184584178498986,
+      "high": 0.002129817444219067,
+      "sure": 0.681
+     },
+     "repaired": 14,
+     "broken": 11,
+     "helps": "open"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.00040567951318458417,
+      "low": -0.0018280933062880323,
+      "high": 0.002636916835699797,
+      "sure": 0.575
+     },
+     "repaired": 29,
+     "broken": 22,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.015821501014198783,
+      "low": -0.024647565922920892,
+      "high": -0.00740111561866126,
+      "sure": 0.0
+     },
+     "repaired": 192,
+     "broken": 272,
+     "helps": "no"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": 0.0030425963488843813,
+      "low": -0.0005096348884381337,
+      "high": 0.006493407707910748,
+      "sure": 0.943
+     },
+     "repaired": 61,
+     "broken": 43,
+     "helps": "open"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1",
+       "spot2"
+      ]
+     },
+     "gain": {
+      "value": 0.00040567951318458417,
+      "low": -0.0026394523326572004,
+      "high": 0.0034482758620689655,
+      "sure": 0.577
+     },
+     "repaired": 36,
+     "broken": 34,
+     "helps": "open"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": -0.00040567951318458417,
+      "low": -0.0030451318458417846,
+      "high": 0.002028397565922921,
+      "sure": 0.353
+     },
+     "repaired": 38,
+     "broken": 36,
+     "helps": "open"
+    }
+   ],
+   "steps": [
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": 0.0030425963488843813,
+      "low": -0.0005096348884381337,
+      "high": 0.006493407707910748,
+      "sure": 0.943
+     },
+     "taken": true,
+     "score": 0.8012170385395537
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": -0.00030425963488843813,
+      "low": -0.0030451318458417846,
+      "high": 0.002233772819472614,
+      "sure": 0.406
+     },
+     "taken": false,
+     "score": 0.8009127789046653
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.00010141987829614604,
+      "low": -0.0015212981744421906,
+      "high": 0.0016227180527383367,
+      "sure": 0.555
+     },
+     "taken": false,
+     "score": 0.8013184584178499
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": -0.002231237322515213,
+      "low": -0.005073529411764706,
+      "high": 0.0007099391480730223,
+      "sure": 0.071
+     },
+     "taken": false,
+     "score": 0.7989858012170385
+    }
+   ],
+   "recipe": {
+    "family": "line",
+    "size": "normal",
+    "pairs": true
+   },
+   "recipe_text": [
+    "Logistic regression",
+    "pairs of columns added"
+   ],
+   "left": [
+    {
+     "title": "contract is Month-to-month",
+     "numbers": {
+      "rows": 2715,
+      "share": 0.550709939148073,
+      "wrong": 828,
+      "error": 0.3051565377532228,
+      "rest": 0.06839729119638827,
+      "extra": 642.8013544018058,
+      "expected": 0.30216618035422704,
+      "p": 1.1424595786331248e-95,
+      "z": 20.72004076246452
+     },
+     "blind": false
+    },
+    {
+     "title": "monthly charges from 70.55",
+     "numbers": {
+      "rows": 2467,
+      "share": 0.5004056795131846,
+      "wrong": 604,
+      "error": 0.24462910417511147,
+      "rest": 0.15286236297198538,
+      "extra": 226.38855054811205,
+      "expected": 0.24119888628012548,
+      "p": 3.44056044601575e-16,
+      "z": 8.07260986061131
+     },
+     "blind": false
+    }
+   ],
+   "sealed": {
+    "rows": 2113,
+    "before": 0.8097491717936584,
+    "after": 0.808329389493611,
+    "gain": {
+     "value": -0.001419782300047326,
+     "low": -0.0066374822527212485,
+     "high": 0.00473260766682442,
+     "sure": 0.294
+    },
+    "repaired": 17,
+    "broken": 20,
+    "p": 0.7428293587290682,
+    "same": false,
+    "groups": {
+     "spot1": {
+      "rows": 1160,
+      "before": 0.29051724137931034,
+      "after": 0.2939655172413793,
+      "rest": 0.06820566631689402,
+      "confirmed": true
+     },
+     "class1": {
+      "rows": 561,
+      "before": 0.4385026737967914,
+      "after": 0.4598930481283422,
+      "rest": 0.10051546391752578,
+      "confirmed": true
+     },
+     "spot2": {
+      "rows": 1024,
+      "before": 0.2119140625,
+      "after": 0.2158203125,
+      "rest": 0.16988062442607896,
+      "confirmed": true
+     }
+    },
+    "each_before": [
+     0.8994845360824743,
+     0.5614973262032086
+    ],
+    "each_after": [
+     0.9052835051546392,
+     0.5401069518716578
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.808329389493611
+     },
+     {
+      "share": 0.95,
+      "right": 0.8246138515196811
+     },
+     {
+      "share": 0.9,
+      "right": 0.8406102051551815
+     },
+     {
+      "share": 0.85,
+      "right": 0.8541202672605791
+     },
+     {
+      "share": 0.8,
+      "right": 0.8621301775147929
+     },
+     {
+      "share": 0.7,
+      "right": 0.887762001352265
+     },
+     {
+      "share": 0.6,
+      "right": 0.9123914759273876
+     },
+     {
+      "share": 0.5,
+      "right": 0.9289772727272727
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {},
+   "opened": 1
+  },
+  "parcels": {
+   "target": "result",
+   "classes": [
+    "customs",
+    "late",
+    "on time"
+   ],
+   "counts": [
+    171,
+    3044,
+    3785
+   ],
+   "rows": 7000,
+   "work": 4900,
+   "sealed_rows": 2100,
+   "columns": [
+    "depot",
+    "carrier",
+    "service",
+    "region",
+    "weight_kg",
+    "distance_km",
+    "stops",
+    "hour"
+   ],
+   "fair": false,
+   "family": "line",
+   "guess": 0.5406122448979592,
+   "score": 0.7187755102040816,
+   "mistakes": 1374,
+   "each": [
+    0.0,
+    0.688878460816518,
+    0.7753869384673462
+   ],
+   "confusion": [
+    0,
+    94,
+    26,
+    0,
+    1473,
+    658,
+    0,
+    596,
+    2053
+   ],
+   "wall": {
+    "kind": "code",
+    "shared": 0.4534206695778748,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7187755102040816
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.794795918367347
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.7935714285714286
+     }
+    ],
+    "curve": [
+     {
+      "rows": 588,
+      "seen": 0.713265306122449,
+      "new": 0.7067346938775511
+     },
+     {
+      "rows": 1176,
+      "seen": 0.7202380952380952,
+      "new": 0.7189795918367347
+     },
+     {
+      "rows": 1960,
+      "seen": 0.721938775510204,
+      "new": 0.7173469387755103
+     },
+     {
+      "rows": 2940,
+      "seen": 0.721156462585034,
+      "new": 0.7179591836734693
+     },
+     {
+      "rows": 3920,
+      "seen": 0.7212244897959185,
+      "new": 0.7195918367346938
+     }
+    ],
+    "double": {
+     "value": 0.0022448979591836735,
+     "low": -0.0024489795918367346,
+     "high": 0.0067346938775510205,
+     "sure": 0.81
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.7185714285714285
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.7187755102040816
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.7187755102040816
+     }
+    ],
+    "spread": 0.07602040816326538
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 117
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 0
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 0
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 120
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 57
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 593
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 430
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 57
+    }
+   ],
+   "bugs": [
+    {
+     "id": "codes",
+     "kind": "code",
+     "title": "A code is read as a number",
+     "codes": [
+      {
+       "column": "weight_kg",
+       "value": "999",
+       "rows": 609
+      }
+     ],
+     "numbers": {
+      "rows": 609,
+      "share": 0.12428571428571429,
+      "wrong": 162,
+      "error": 0.2660098522167488,
+      "rest": 0.2833838266138429,
+      "extra": -10.580750407830337,
+      "expected": 0.29078109280737235,
+      "p": 0.8139141685677875,
+      "z": -0.8924128932474856
+     },
+     "fixes": [
+      "codes",
+      "missing"
+     ],
+     "best_fix": "missing",
+     "worth": 421.5
+    },
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 1064,
+      "share": 0.21714285714285714,
+      "wrong": 484,
+      "error": 0.4548872180451128,
+      "rest": 0.23305526590198122,
+      "extra": 236.029197080292,
+      "expected": 0.4627671497469699,
+      "p": 2.5827385941582105e-46,
+      "z": 14.240097723998533
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "cut",
+     "worth": 236.029197080292
+    },
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Distance km from 456 and stops below 5",
+     "numbers": {
+      "rows": 1592,
+      "share": 0.3248979591836735,
+      "wrong": 591,
+      "error": 0.3712311557788945,
+      "rest": 0.2379081015719468,
+      "extra": 212.2503022974607,
+      "expected": 0.3807888409467343,
+      "p": 1.2194449588157607e-22,
+      "z": 9.721612172103768
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "distance_km",
+      "stops"
+     ],
+     "best_fix": "pairs",
+     "worth": 212.2503022974607
+    },
+    {
+     "id": "spot2",
+     "kind": "segment",
+     "title": "Weight kg from 8.4 and distance km below 681.2",
+     "numbers": {
+      "rows": 1280,
+      "share": 0.2612244897959184,
+      "wrong": 492,
+      "error": 0.384765625,
+      "rest": 0.24461325966850828,
+      "extra": 179.39502762430942,
+      "expected": 0.2919958205566717,
+      "p": 4.577302721414358e-22,
+      "z": 9.586022790668403
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "weight_kg",
+      "distance_km"
+     ],
+     "best_fix": "pairs",
+     "worth": 179.39502762430942
+    },
+    {
+     "id": "spot4",
+     "kind": "segment",
+     "title": "Depot is Karachi",
+     "numbers": {
+      "rows": 987,
+      "share": 0.20142857142857143,
+      "wrong": 394,
+      "error": 0.39868287740628167,
+      "rest": 0.251597239969333,
+      "extra": 145.17352415026835,
+      "expected": 0.29985601581105736,
+      "p": 2.0643747196284562e-20,
+      "z": 9.18464812624532
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "depot"
+     ],
+     "best_fix": "pairs",
+     "worth": 145.17352415026835
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 130,
+      "share": 0.026530612244897958,
+      "wrong": 117,
+      "extra": 117.0
+     },
+     "where": {
+      "text": "depot is Karachi and service is normal",
+      "rows": 636,
+      "share": 0.12979591836734694,
+      "wrong": 43,
+      "error": 0.06761006289308176,
+      "rest": 0.020403377110694183,
+      "extra": 30.0234521575985,
+      "expected": 0.06761006289308176,
+      "p": 2.4151837435926953e-12,
+      "z": 6.910474064399854
+     },
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 117.0
+    },
+    {
+     "id": "class0",
+     "kind": "class",
+     "title": "\u201ccustoms\u201d is often missed",
+     "class": 0,
+     "instead": "late",
+     "numbers": {
+      "rows": 120,
+      "share": 0.024489795918367346,
+      "wrong": 120,
+      "error": 1.0,
+      "rest": 0.26317991631799165,
+      "extra": 88.418410041841,
+      "expected": 0.3118126637557077,
+      "p": 1.1983886904748817e-70,
+      "z": 17.73147163959666
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "cut",
+     "worth": 88.418410041841
+    },
+    {
+     "id": "spot6",
+     "kind": "segment",
+     "title": "Weight kg from 5.8 and stops below 4",
+     "numbers": {
+      "rows": 1220,
+      "share": 0.24897959183673468,
+      "wrong": 404,
+      "error": 0.3307377049180328,
+      "rest": 0.26480978260869564,
+      "extra": 80.43206521739131,
+      "expected": 0.2811707371748599,
+      "p": 4.526014668206916e-06,
+      "z": 4.438660919468817
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "weight_kg",
+      "stops"
+     ],
+     "best_fix": "pairs",
+     "worth": 80.43206521739131
+    },
+    {
+     "id": "spot3",
+     "kind": "segment",
+     "title": "Service is express and region is island",
+     "numbers": {
+      "rows": 246,
+      "share": 0.05020408163265306,
+      "wrong": 133,
+      "error": 0.540650406504065,
+      "rest": 0.2675118177911474,
+      "extra": 67.19209282337773,
+      "expected": 0.28272527230844763,
+      "p": 7.987491503737556e-21,
+      "z": 9.28629678891297
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "service",
+      "region"
+     ],
+     "best_fix": "pairs",
+     "worth": 67.19209282337773
+    },
+    {
+     "id": "spot5",
+     "kind": "segment",
+     "title": "Distance km 233 to 456 and stops from 4",
+     "numbers": {
+      "rows": 702,
+      "share": 0.14326530612244898,
+      "wrong": 251,
+      "error": 0.3575498575498576,
+      "rest": 0.2684611719866603,
+      "extra": 62.54025726536448,
+      "expected": 0.3676663954371654,
+      "p": 5.88429756783686e-07,
+      "z": 4.859494331808789
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "distance_km",
+      "stops"
+     ],
+     "best_fix": "pairs",
+     "worth": 62.54025726536448
+    },
+    {
+     "id": "odd",
+     "kind": "odd",
+     "title": "Unusual rows",
+     "numbers": {
+      "rows": 147,
+      "share": 0.03,
+      "wrong": 66,
+      "error": 0.4523809523809524,
+      "rest": 0.27593099095308227,
+      "extra": 25.938144329896907,
+      "expected": 0.2591925947516117,
+      "p": 1.3900033182665356e-06,
+      "z": 4.686438235920595
+     },
+     "fixes": [
+      "simple",
+      "forest"
+     ],
+     "best_fix": "forest",
+     "worth": 25.938144329896907
+    }
+   ],
+   "fixes": [
+    {
+     "id": "boost",
+     "name": "Boosted trees",
+     "text": "Many small trees, each repairs the one before. Finds bent and combined rules.",
+     "change": {
+      "family": "boost"
+     },
+     "gain": {
+      "value": 0.07479591836734693,
+      "low": 0.0636734693877551,
+      "high": 0.08612500000000001,
+      "sure": 1.0
+     },
+     "repaired": 675,
+     "broken": 303,
+     "helps": "yes"
+    },
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": 0.0760204081632653,
+      "low": 0.06498979591836734,
+      "high": 0.08775765306122449,
+      "sure": 1.0
+     },
+     "repaired": 662,
+     "broken": 266,
+     "helps": "yes"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.07510204081632653,
+      "low": 0.06560459183673469,
+      "high": 0.08510714285714284,
+      "sure": 1.0
+     },
+     "repaired": 534,
+     "broken": 168,
+     "helps": "yes"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": -0.00020408163265306123,
+      "low": -0.001530612244897959,
+      "high": 0.0010204081632653062,
+      "sure": 0.367
+     },
+     "repaired": 13,
+     "broken": 13,
+     "helps": "open"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.0,
+      "low": -0.0003061224489795918,
+      "high": 0.00040816326530612246,
+      "sure": 0.428
+     },
+     "repaired": 1,
+     "broken": 1,
+     "helps": "open"
+    },
+    {
+     "id": "codes",
+     "name": "Read codes as missing",
+     "text": "999 in weight_kg is not a number.",
+     "change": {
+      "codes": true
+     },
+     "gain": {
+      "value": 0.08408163265306122,
+      "low": 0.07295918367346939,
+      "high": 0.09490051020408163,
+      "sure": 1.0
+     },
+     "repaired": 629,
+     "broken": 225,
+     "helps": "yes"
+    },
+    {
+     "id": "missing",
+     "name": "Mark missing values",
+     "text": "An extra column says where a value is missing.",
+     "change": {
+      "missing": true,
+      "codes": true
+     },
+     "gain": {
+      "value": 0.08602040816326531,
+      "low": 0.07468877551020407,
+      "high": 0.09694132653061224,
+      "sure": 1.0
+     },
+     "repaired": 629,
+     "broken": 216,
+     "helps": "yes"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.0020408163265306124,
+      "low": -0.0006122448979591836,
+      "high": 0.004387755102040816,
+      "sure": 0.924
+     },
+     "repaired": 35,
+     "broken": 32,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.0034693877551020408,
+      "low": -0.0072474489795918366,
+      "high": 0.0006122448979591836,
+      "sure": 0.034
+     },
+     "repaired": 54,
+     "broken": 75,
+     "helps": "open"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.002551020408163265,
+      "low": -0.006122448979591836,
+      "high": 0.0010204081632653062,
+      "sure": 0.082
+     },
+     "repaired": 48,
+     "broken": 66,
+     "helps": "open"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1",
+       "spot2",
+       "spot3",
+       "spot4",
+       "spot5",
+       "spot6"
+      ]
+     },
+     "gain": {
+      "value": -0.03153061224489796,
+      "low": -0.041329081632653066,
+      "high": -0.021525510204081638,
+      "sure": 0.0
+     },
+     "repaired": 257,
+     "broken": 408,
+     "helps": "no"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": -0.00010204081632653062,
+      "low": -0.004696428571428571,
+      "high": 0.003982142857142855,
+      "sure": 0.465
+     },
+     "repaired": 81,
+     "broken": 78,
+     "helps": "open"
+    }
+   ],
+   "steps": [
+    {
+     "id": "missing",
+     "name": "Mark missing values",
+     "change": {
+      "missing": true,
+      "codes": true
+     },
+     "gain": {
+      "value": 0.08602040816326531,
+      "low": 0.07468877551020407,
+      "high": 0.09694132653061224,
+      "sure": 1.0
+     },
+     "taken": true,
+     "score": 0.804795918367347
+    },
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": -0.007551020408163266,
+      "low": -0.014798469387755102,
+      "high": -0.0005051020408163312,
+      "sure": 0.017
+     },
+     "taken": false,
+     "score": 0.7972448979591836
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": -0.0012244897959183673,
+      "low": -0.006530612244897959,
+      "high": 0.003775510204081633,
+      "sure": 0.336
+     },
+     "taken": false,
+     "score": 0.8035714285714286
+    },
+    {
+     "id": "boost",
+     "name": "Boosted trees",
+     "change": {
+      "family": "boost"
+     },
+     "gain": {
+      "value": -0.010306122448979592,
+      "low": -0.01673469387755102,
+      "high": -0.004183673469387755,
+      "sure": 0.002
+     },
+     "taken": false,
+     "score": 0.7944897959183673
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.0020408163265306124,
+      "low": -0.0011224489795918367,
+      "high": 0.00510204081632653,
+      "sure": 0.891
+     },
+     "taken": false,
+     "score": 0.8068367346938775
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": -0.00020408163265306123,
+      "low": -0.002142857142857143,
+      "high": 0.0016326530612244899,
+      "sure": 0.375
+     },
+     "taken": false,
+     "score": 0.8045918367346939
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": -0.00020408163265306123,
+      "low": -0.0007142857142857143,
+      "high": 0.0003061224489795918,
+      "sure": 0.153
+     },
+     "taken": false,
+     "score": 0.8045918367346939
+    }
+   ],
+   "recipe": {
+    "family": "line",
+    "size": "normal",
+    "missing": true,
+    "codes": true
+   },
+   "recipe_text": [
+    "Logistic regression",
+    "codes read as missing",
+    "missing values marked"
+   ],
+   "left": [
+    {
+     "title": "service is express and region is island",
+     "numbers": {
+      "rows": 246,
+      "share": 0.05020408163265306,
+      "wrong": 130,
+      "error": 0.5304878048780488,
+      "rest": 0.17748173614095403,
+      "extra": 86.83949290932532,
+      "expected": 0.22744713291044547,
+      "p": 1.6590295005610023e-42,
+      "z": 13.613742912314539
+     },
+     "blind": true
+    },
+    {
+     "title": "depot is Karachi",
+     "numbers": {
+      "rows": 987,
+      "share": 0.20142857142857143,
+      "wrong": 335,
+      "error": 0.3394123606889564,
+      "rest": 0.1588295425504728,
+      "extra": 178.23524150268332,
+      "expected": 0.23079947896492134,
+      "p": 9.204287088832694e-38,
+      "z": 12.791001703877463
+     },
+     "blind": true
+    },
+    {
+     "title": "distance km from 456 and stops below 5",
+     "numbers": {
+      "rows": 1592,
+      "share": 0.3248979591836735,
+      "wrong": 388,
+      "error": 0.2440326633165829,
+      "rest": 0.1717049576783555,
+      "extra": 115.14570737605803,
+      "expected": 0.2946080938252347,
+      "p": 1.099539267795379e-09,
+      "z": 5.982374561994314
+     },
+     "blind": false
+    },
+    {
+     "title": "weight kg is 999 and distance km from 98",
+     "numbers": {
+      "rows": 539,
+      "share": 0.11,
+      "wrong": 154,
+      "error": 0.2847866419294991,
+      "rest": 0.18413207979821142,
+      "extra": 54.25280898876406,
+      "expected": 0.27511858392853045,
+      "p": 1.3330575617725184e-08,
+      "z": 5.562058087162262
+     },
+     "blind": false
+    }
+   ],
+   "sealed": {
+    "rows": 2100,
+    "before": 0.7138095238095238,
+    "after": 0.8057142857142857,
+    "gain": {
+     "value": 0.0919047619047619,
+     "low": 0.07238095238095238,
+     "high": 0.10858333333333332,
+     "sure": 1.0
+    },
+    "repaired": 302,
+    "broken": 109,
+    "p": 4.632728207322312e-22,
+    "same": false,
+    "groups": {
+     "codes": {
+      "rows": 260,
+      "before": 0.2846153846153846,
+      "after": 0.28076923076923077,
+      "rest": 0.28641304347826085,
+      "confirmed": false
+     },
+     "spot1": {
+      "rows": 649,
+      "before": 0.3836671802773498,
+      "after": 0.2696456086286595,
+      "rest": 0.24259131633356307,
+      "confirmed": true
+     },
+     "spot2": {
+      "rows": 594,
+      "before": 0.40235690235690236,
+      "after": 0.2087542087542088,
+      "rest": 0.2403718459495352,
+      "confirmed": true
+     },
+     "spot4": {
+      "rows": 433,
+      "before": 0.371824480369515,
+      "after": 0.32794457274826794,
+      "rest": 0.26394721055788845,
+      "confirmed": true
+     },
+     "class0": {
+      "rows": 51,
+      "before": 1.0,
+      "after": 1.0,
+      "rest": 0.26842362127867253,
+      "confirmed": true
+     },
+     "spot6": {
+      "rows": 505,
+      "before": 0.3267326732673267,
+      "after": 0.23366336633663365,
+      "rest": 0.27335423197492165,
+      "confirmed": true
+     },
+     "spot3": {
+      "rows": 111,
+      "before": 0.43243243243243246,
+      "after": 0.3873873873873874,
+      "rest": 0.27802916038210157,
+      "confirmed": true
+     },
+     "spot5": {
+      "rows": 308,
+      "before": 0.3116883116883117,
+      "after": 0.1785714285714286,
+      "rest": 0.2818080357142857,
+      "confirmed": false
+     }
+    },
+    "each_before": [
+     0.0,
+     0.6725082146768894,
+     0.7790492957746479
+    ],
+    "each_after": [
+     0.0,
+     0.8017524644030668,
+     0.8450704225352113
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.8057142857142857
+     },
+     {
+      "share": 0.95,
+      "right": 0.8195488721804511
+     },
+     {
+      "share": 0.9,
+      "right": 0.8333333333333334
+     },
+     {
+      "share": 0.85,
+      "right": 0.8453781512605042
+     },
+     {
+      "share": 0.8,
+      "right": 0.8559523809523809
+     },
+     {
+      "share": 0.7,
+      "right": 0.8707482993197279
+     },
+     {
+      "share": 0.6,
+      "right": 0.8777777777777778
+     },
+     {
+      "share": 0.5,
+      "right": 0.8885714285714286
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {
+    "weight_kg": 999.0
+   },
+   "opened": 1
+  }
+ },
+ "boost": {
+  "jobs": {
+   "target": "run_time",
+   "classes": [
+    "fast",
+    "long",
+    "medium",
+    "very fast"
+   ],
+   "counts": [
+    1347,
+    259,
+    514,
+    2211
+   ],
+   "rows": 4331,
+   "work": 3031,
+   "sealed_rows": 1300,
+   "columns": [
+    "protocol",
+    "compounds",
+    "input_fields",
+    "iterations",
+    "num_pending",
+    "hour",
+    "day"
+   ],
+   "fair": false,
+   "family": "boost",
+   "guess": 0.5103926096997691,
+   "score": 0.8208512042230287,
+   "mistakes": 548,
+   "each": [
+    0.7539766702014846,
+    0.7651933701657458,
+    0.6013888888888889,
+    0.9191984486102133
+   ],
+   "confusion": [
+    709,
+    7,
+    56,
+    171,
+    14,
+    141,
+    24,
+    2,
+    123,
+    14,
+    214,
+    9,
+    119,
+    0,
+    9,
+    1419
+   ],
+   "wall": {
+    "kind": "rows",
+    "shared": 0.6788321167883211,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7142857142857143
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.7969317057076872
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.8208512042230287
+     }
+    ],
+    "curve": [
+     {
+      "rows": 363,
+      "seen": 0.9994490358126722,
+      "new": 0.7043879907621247
+     },
+     {
+      "rows": 727,
+      "seen": 0.9991746905089409,
+      "new": 0.7634444077862091
+     },
+     {
+      "rows": 1212,
+      "seen": 0.9851485148514852,
+      "new": 0.789838337182448
+     },
+     {
+      "rows": 1818,
+      "seen": 0.9646864686468646,
+      "new": 0.8083140877598153
+     },
+     {
+      "rows": 2425,
+      "seen": 0.9464696675853151,
+      "new": 0.8192015836357638
+     }
+    ],
+    "double": {
+     "value": 0.029363246453315738,
+     "low": 0.018475750577367205,
+     "high": 0.04058891454965357,
+     "sure": 1.0
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.7796106895414054
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.8208512042230287
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.838007258330584
+     }
+    ],
+    "spread": 0.0
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 53
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 0
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 0
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 172
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 11
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 160
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 124
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 28
+    }
+   ],
+   "bugs": [
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Compounds from 98",
+     "numbers": {
+      "rows": 2274,
+      "share": 0.7502474430880898,
+      "wrong": 468,
+      "error": 0.20602462620932277,
+      "rest": 0.09841479524438573,
+      "extra": 244.70475561426682,
+      "expected": 0.1995187078170648,
+      "p": 1.135172835940365e-11,
+      "z": 6.687487519139231
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "compounds"
+     ],
+     "best_fix": "pairs",
+     "worth": 244.70475561426682
+    },
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 330,
+      "share": 0.10887495875948532,
+      "wrong": 176,
+      "error": 0.5333333333333333,
+      "rest": 0.1358756016290263,
+      "extra": 131.1610514624213,
+      "expected": 0.4619713906387136,
+      "p": 5.6483730140298705e-71,
+      "z": 17.77370947862789
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "pairs",
+     "worth": 131.1610514624213
+    },
+    {
+     "id": "class2",
+     "kind": "class",
+     "title": "\u201cmedium\u201d is often missed",
+     "class": 2,
+     "instead": "fast",
+     "numbers": {
+      "rows": 360,
+      "share": 0.11877268228307489,
+      "wrong": 144,
+      "error": 0.39861111111111114,
+      "rest": 0.14956944964432797,
+      "extra": 89.65499812804194,
+      "expected": 0.3122812145134854,
+      "p": 3.0212923523518137e-31,
+      "z": 11.567195208812114
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "cut",
+     "worth": 89.65499812804194
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 53,
+      "share": 0.017485978225008247,
+      "wrong": 53,
+      "extra": 53.0
+     },
+     "where": {
+      "text": "compounds 98 to 226 and input fields 430 to 1,018",
+      "rows": 180,
+      "share": 0.059386341141537444,
+      "wrong": 11,
+      "error": 0.06111111111111111,
+      "rest": 0.014731673097158891,
+      "extra": 8.348298842511399,
+      "expected": 0.06111111111111111,
+      "p": 2.0703933907260136e-06,
+      "z": 4.60418780077559
+     },
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 53.0
+    },
+    {
+     "id": "odd",
+     "kind": "odd",
+     "title": "Unusual rows",
+     "numbers": {
+      "rows": 91,
+      "share": 0.03002309468822171,
+      "wrong": 25,
+      "error": 0.27472527472527475,
+      "rest": 0.1761904761904762,
+      "extra": 8.966666666666667,
+      "expected": 0.24446914982792486,
+      "p": 0.007887474884946306,
+      "z": 2.41408112094748
+     },
+     "fixes": [
+      "simple",
+      "forest"
+     ],
+     "best_fix": "forest",
+     "worth": 8.966666666666667
+    }
+   ],
+   "fixes": [
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": -0.02391949851534147,
+      "low": -0.03283157373804025,
+      "high": -0.015506433520290333,
+      "sure": 0.0
+     },
+     "repaired": 103,
+     "broken": 168,
+     "helps": "no"
+    },
+    {
+     "id": "line",
+     "name": "Logistic regression",
+     "text": "Straight rules only. Hard to fool with little data.",
+     "change": {
+      "family": "line"
+     },
+     "gain": {
+      "value": -0.10656548993731442,
+      "low": -0.12042642692180798,
+      "high": -0.09237462883536787,
+      "sure": 0.0
+     },
+     "repaired": 152,
+     "broken": 470,
+     "helps": "no"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": -0.015506433520290333,
+      "low": -0.02342461233916199,
+      "high": -0.007753216760145167,
+      "sure": 0.0
+     },
+     "repaired": 91,
+     "broken": 137,
+     "helps": "no"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": -0.04124051468162323,
+      "low": -0.05031342791158034,
+      "high": -0.03199851534147147,
+      "sure": 0.0
+     },
+     "repaired": 86,
+     "broken": 206,
+     "helps": "no"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.017156054107555264,
+      "low": 0.009398713295941934,
+      "high": 0.024744308808973936,
+      "sure": 1.0
+     },
+     "repaired": 147,
+     "broken": 77,
+     "helps": "yes"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.0024744308808973938,
+      "low": -0.0026393929396238865,
+      "high": 0.007592378752886832,
+      "sure": 0.829
+     },
+     "repaired": 76,
+     "broken": 58,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.0008248102936324645,
+      "low": -0.006763444407786209,
+      "high": 0.005443747937974266,
+      "sure": 0.384
+     },
+     "repaired": 68,
+     "broken": 77,
+     "helps": "open"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": 0.0064335202903332235,
+      "low": -0.0003299241174529858,
+      "high": 0.013865061035961721,
+      "sure": 0.966
+     },
+     "repaired": 115,
+     "broken": 100,
+     "helps": "open"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1"
+      ]
+     },
+     "gain": {
+      "value": 0.001979544704717915,
+      "low": -0.00330336522599802,
+      "high": 0.007592378752886832,
+      "sure": 0.756
+     },
+     "repaired": 70,
+     "broken": 63,
+     "helps": "open"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": 0.0004948861761794787,
+      "low": -0.004128175519630485,
+      "high": 0.005443747937974266,
+      "sure": 0.562
+     },
+     "repaired": 55,
+     "broken": 48,
+     "helps": "open"
+    }
+   ],
+   "steps": [
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": 0.017156054107555264,
+      "low": 0.009398713295941934,
+      "high": 0.024744308808973936,
+      "sure": 1.0
+     },
+     "taken": true,
+     "score": 0.838007258330584
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.003629165291982844,
+      "low": -0.01072253381722204,
+      "high": 0.0037982514021774956,
+      "sure": 0.153
+     },
+     "taken": false,
+     "score": 0.8343780930386011
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": -0.01649620587264929,
+      "low": -0.024744308808973936,
+      "high": -0.008738865061035965,
+      "sure": 0.0
+     },
+     "taken": false,
+     "score": 0.8215110524579347
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "change": {
+      "focus": [
+       "spot1"
+      ]
+     },
+     "gain": {
+      "value": -0.004289013526888816,
+      "low": -0.009732761464863082,
+      "high": 0.0014846585285384361,
+      "sure": 0.065
+     },
+     "taken": false,
+     "score": 0.8337182448036952
+    }
+   ],
+   "recipe": {
+    "family": "boost",
+    "size": "deep"
+   },
+   "recipe_text": [
+    "Boosted trees",
+    "Large size"
+   ],
+   "left": [
+    {
+     "title": "protocol is M",
+     "numbers": {
+      "rows": 310,
+      "share": 0.1022764764104256,
+      "wrong": 90,
+      "error": 0.2903225806451613,
+      "rest": 0.14737228959941198,
+      "extra": 44.31459022418229,
+      "expected": 0.08816594901696413,
+      "p": 4.822834026940393e-11,
+      "z": 6.472402627756175
+     },
+     "blind": true
+    },
+    {
+     "title": "num pending from 33 and hour below 14.02",
+     "numbers": {
+      "rows": 145,
+      "share": 0.04783899703068294,
+      "wrong": 50,
+      "error": 0.3413793103448276,
+      "rest": 0.152979902979903,
+      "extra": 27.317914067914067,
+      "expected": 0.09517290390360376,
+      "p": 9.37757316442417e-10,
+      "z": 6.008237071792647
+     },
+     "blind": true
+    },
+    {
+     "title": "compounds from 997 and day is Wed",
+     "numbers": {
+      "rows": 89,
+      "share": 0.029363246453315738,
+      "wrong": 31,
+      "error": 0.34831460674157305,
+      "rest": 0.15635622025832766,
+      "extra": 17.084296397008842,
+      "expected": 0.11777466399087247,
+      "p": 6.414682788898366e-07,
+      "z": 4.842379163028695
+     },
+     "blind": true
+    },
+    {
+     "title": "compounds from 452 and hour 16.6 to 18.2",
+     "numbers": {
+      "rows": 98,
+      "share": 0.03233256351039261,
+      "wrong": 32,
+      "error": 0.33163265306122447,
+      "rest": 0.15632458233890215,
+      "extra": 17.18019093078759,
+      "expected": 0.12002802529639993,
+      "p": 1.7979355593027667e-06,
+      "z": 4.63346987205441
+     },
+     "blind": true
+    }
+   ],
+   "sealed": {
+    "rows": 1300,
+    "before": 0.8507692307692307,
+    "after": 0.8484615384615385,
+    "gain": {
+     "value": -0.002307692307692308,
+     "low": -0.01769230769230769,
+     "high": 0.010769230769230769,
+     "sure": 0.346
+    },
+    "repaired": 40,
+    "broken": 43,
+    "p": 0.8264047244491927,
+    "same": false,
+    "groups": {
+     "spot1": {
+      "rows": 975,
+      "before": 0.17538461538461536,
+      "after": 0.17846153846153845,
+      "rest": 0.07076923076923076,
+      "confirmed": true
+     },
+     "class2": {
+      "rows": 154,
+      "before": 0.35064935064935066,
+      "after": 0.33766233766233766,
+      "rest": 0.12216404886561955,
+      "confirmed": true
+     }
+    },
+    "each_before": [
+     0.806930693069307,
+     0.782051282051282,
+     0.6493506493506493,
+     0.9322289156626506
+    ],
+    "each_after": [
+     0.8044554455445545,
+     0.8076923076923077,
+     0.6623376623376623,
+     0.9231927710843374
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.8484615384615385
+     },
+     {
+      "share": 0.95,
+      "right": 0.8672064777327935
+     },
+     {
+      "share": 0.9,
+      "right": 0.8888888888888888
+     },
+     {
+      "share": 0.85,
+      "right": 0.9013574660633484
+     },
+     {
+      "share": 0.8,
+      "right": 0.9125
+     },
+     {
+      "share": 0.7,
+      "right": 0.933993399339934
+     },
+     {
+      "share": 0.6,
+      "right": 0.9474358974358974
+     },
+     {
+      "share": 0.5,
+      "right": 0.9676923076923077
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {},
+   "opened": 1
+  },
+  "credit": {
+   "target": "status",
+   "classes": [
+    "bad",
+    "good"
+   ],
+   "counts": [
+    1254,
+    3200
+   ],
+   "rows": 4454,
+   "work": 3117,
+   "sealed_rows": 1337,
+   "columns": [
+    "seniority",
+    "home",
+    "time",
+    "age",
+    "marital",
+    "records",
+    "job",
+    "expenses",
+    "income",
+    "assets",
+    "debt",
+    "amount",
+    "price"
+   ],
+   "fair": false,
+   "family": "boost",
+   "guess": 0.7183188963747192,
+   "score": 0.7925890279114534,
+   "mistakes": 646,
+   "each": [
+    0.5341685649202733,
+    0.8939258597588209
+   ],
+   "confusion": [
+    473,
+    405,
+    241,
+    1998
+   ],
+   "wall": {
+    "kind": "columns",
+    "shared": 0.6826625386996904,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7933910811677896
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.7868142444658325
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.7925890279114534
+     }
+    ],
+    "curve": [
+     {
+      "rows": 374,
+      "seen": 0.9919714412696592,
+      "new": 0.7606673083092718
+     },
+     {
+      "rows": 748,
+      "seen": 0.972444501714523,
+      "new": 0.7696503047802374
+     },
+     {
+      "rows": 1247,
+      "seen": 0.938552622602432,
+      "new": 0.7885787616297723
+     },
+     {
+      "rows": 1870,
+      "seen": 0.9084299133340773,
+      "new": 0.791786974655117
+     },
+     {
+      "rows": 2494,
+      "seen": 0.8899583790507567,
+      "new": 0.7927494385627205
+     }
+    ],
+    "double": {
+     "value": 0.004170676932948348,
+     "low": -0.0060956047481552774,
+     "high": 0.01507860121912095,
+     "sure": 0.776
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.7948347770291947
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.7925890279114534
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.7755854988771255
+     }
+    ],
+    "spread": 0.0008020532563361993
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 129
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 0
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 76
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 0
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 17
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 259
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 137
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 28
+    }
+   ],
+   "bugs": [
+    {
+     "id": "class0",
+     "kind": "class",
+     "title": "\u201cbad\u201d is often missed",
+     "class": 0,
+     "instead": "good",
+     "numbers": {
+      "rows": 878,
+      "share": 0.2816811036252807,
+      "wrong": 409,
+      "error": 0.46583143507972663,
+      "rest": 0.1060741402411791,
+      "extra": 315.8669048682447,
+      "expected": 0.27080124324462207,
+      "p": 2.694743136233545e-110,
+      "z": 22.2831006068288
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "cut",
+     "worth": 315.8669048682447
+    },
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Seniority below 12",
+     "numbers": {
+      "rows": 2274,
+      "share": 0.7295476419634264,
+      "wrong": 556,
+      "error": 0.24450307827616535,
+      "rest": 0.1073546856465006,
+      "extra": 311.8754448398577,
+      "expected": 0.21512738817255772,
+      "p": 2.4590352438331733e-17,
+      "z": 8.388637875334172
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "seniority"
+     ],
+     "best_fix": "focus",
+     "worth": 311.8754448398577
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 129,
+      "share": 0.04138594802694899,
+      "wrong": 129,
+      "extra": 129.0
+     },
+     "where": null,
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 129.0
+    },
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 355,
+      "share": 0.11389156239974334,
+      "wrong": 168,
+      "error": 0.47464788732394364,
+      "rest": 0.1730629978276611,
+      "extra": 107.0626357711803,
+      "expected": 0.42832538204107184,
+      "p": 4.8454689995542776e-40,
+      "z": 13.19250596058873
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "pairs",
+     "worth": 107.0626357711803
+    },
+    {
+     "id": "gaps",
+     "kind": "gap",
+     "title": "Empty cells",
+     "gaps": [
+      {
+       "column": "income",
+       "rows": 271
+      },
+      {
+       "column": "assets",
+       "rows": 29
+      },
+      {
+       "column": "debt",
+       "rows": 12
+      }
+     ],
+     "numbers": {
+      "rows": 290,
+      "share": 0.0930381777350016,
+      "wrong": 84,
+      "error": 0.2913793103448276,
+      "rest": 0.19879731163777856,
+      "extra": 26.848779625044227,
+      "expected": 0.2342009244129996,
+      "p": 0.00010643773383235492,
+      "z": 3.7032255395665246
+     },
+     "fixes": [
+      "missing"
+     ],
+     "best_fix": "missing",
+     "worth": 26.848779625044227
+    }
+   ],
+   "fixes": [
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": -0.005774783445620789,
+      "low": -0.014116137311517485,
+      "high": 0.0019249278152069298,
+      "sure": 0.062
+     },
+     "repaired": 109,
+     "broken": 121,
+     "helps": "open"
+    },
+    {
+     "id": "line",
+     "name": "Logistic regression",
+     "text": "Straight rules only. Hard to fool with little data.",
+     "change": {
+      "family": "line"
+     },
+     "gain": {
+      "value": 0.0008020532563362208,
+      "low": -0.009785049727301893,
+      "high": 0.010747513634905358,
+      "sure": 0.552
+     },
+     "repaired": 176,
+     "broken": 178,
+     "helps": "open"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.004491498235482836,
+      "low": -0.002245749117741418,
+      "high": 0.011549566891241578,
+      "sure": 0.89
+     },
+     "repaired": 98,
+     "broken": 80,
+     "helps": "open"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": 0.002245749117741418,
+      "low": -0.004331087584215592,
+      "high": 0.00850176451716394,
+      "sure": 0.733
+     },
+     "repaired": 93,
+     "broken": 83,
+     "helps": "open"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": -0.01700352903432788,
+      "low": -0.024863650946422844,
+      "high": -0.009464228424767405,
+      "sure": 0.0
+     },
+     "repaired": 89,
+     "broken": 152,
+     "helps": "no"
+    },
+    {
+     "id": "missing",
+     "name": "Mark missing values",
+     "text": "An extra column says where a value is missing.",
+     "change": {
+      "missing": true,
+      "codes": false
+     },
+     "gain": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "sure": 0.0
+     },
+     "repaired": 0,
+     "broken": 0,
+     "helps": "open"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.0008020532563362208,
+      "low": -0.004335097850497273,
+      "high": 0.006099615014436955,
+      "sure": 0.595
+     },
+     "repaired": 77,
+     "broken": 82,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.002245749117741418,
+      "low": -0.009464228424767405,
+      "high": 0.005453962143086301,
+      "sure": 0.272
+     },
+     "repaired": 100,
+     "broken": 109,
+     "helps": "open"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.001122874558870709,
+      "low": -0.008020532563362208,
+      "high": 0.00513715110683349,
+      "sure": 0.354
+     },
+     "repaired": 111,
+     "broken": 109,
+     "helps": "open"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1"
+      ]
+     },
+     "gain": {
+      "value": -0.0003208213025344883,
+      "low": -0.005137151106833494,
+      "high": 0.004170676932948348,
+      "sure": 0.433
+     },
+     "repaired": 70,
+     "broken": 62,
+     "helps": "open"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": -0.0016041065126724415,
+      "low": -0.005774783445620789,
+      "high": 0.0027269810715431506,
+      "sure": 0.216
+     },
+     "repaired": 67,
+     "broken": 73,
+     "helps": "open"
+    }
+   ],
+   "steps": [
+    {
+     "id": "joint",
+     "name": "All three together",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.004491498235482836,
+      "low": -0.002245749117741418,
+      "high": 0.011549566891241578,
+      "sure": 0.89
+     },
+     "taken": false,
+     "score": 0.7970805261469361
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": 0.002245749117741418,
+      "low": -0.004331087584215592,
+      "high": 0.00850176451716394,
+      "sure": 0.733
+     },
+     "taken": false,
+     "score": 0.7948347770291947
+    }
+   ],
+   "recipe": {
+    "family": "boost",
+    "size": "normal"
+   },
+   "recipe_text": [
+    "Boosted trees"
+   ],
+   "left": [
+    {
+     "title": "seniority below 12",
+     "numbers": {
+      "rows": 2274,
+      "share": 0.7295476419634264,
+      "wrong": 556,
+      "error": 0.24450307827616535,
+      "rest": 0.1073546856465006,
+      "extra": 311.8754448398577,
+      "expected": 0.21512738817255772,
+      "p": 2.4590352438331733e-17,
+      "z": 8.388637875334172
+     },
+     "blind": false
+    }
+   ],
+   "sealed": {
+    "rows": 1337,
+    "before": 0.8070306656694092,
+    "after": 0.8070306656694092,
+    "gain": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "sure": 0.0
+    },
+    "repaired": 0,
+    "broken": 0,
+    "p": 1.0,
+    "same": true,
+    "groups": {
+     "class0": {
+      "rows": 376,
+      "before": 0.43882978723404253,
+      "after": 0.43882978723404253,
+      "rest": 0.0967741935483871,
+      "confirmed": true
+     },
+     "spot1": {
+      "rows": 961,
+      "before": 0.222684703433923,
+      "after": 0.222684703433923,
+      "rest": 0.11702127659574468,
+      "confirmed": true
+     },
+     "gaps": {
+      "rows": 124,
+      "before": 0.25,
+      "after": 0.25,
+      "rest": 0.18713932399010716,
+      "confirmed": true
+     }
+    },
+    "each_before": [
+     0.5611702127659575,
+     0.9032258064516129
+    ],
+    "each_after": [
+     0.5611702127659575,
+     0.9032258064516129
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.8070306656694092
+     },
+     {
+      "share": 0.95,
+      "right": 0.8196850393700787
+     },
+     {
+      "share": 0.9,
+      "right": 0.8329177057356608
+     },
+     {
+      "share": 0.85,
+      "right": 0.8424295774647887
+     },
+     {
+      "share": 0.8,
+      "right": 0.8559401309635173
+     },
+     {
+      "share": 0.7,
+      "right": 0.879144385026738
+     },
+     {
+      "share": 0.6,
+      "right": 0.8940149625935162
+     },
+     {
+      "share": 0.5,
+      "right": 0.9191616766467066
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {},
+   "opened": 1
+  },
+  "telecom": {
+   "target": "churn",
+   "classes": [
+    "No",
+    "Yes"
+   ],
+   "counts": [
+    5174,
+    1869
+   ],
+   "rows": 7043,
+   "work": 4930,
+   "sealed_rows": 2113,
+   "columns": [
+    "female",
+    "senior_citizen",
+    "partner",
+    "dependents",
+    "tenure",
+    "phone_service",
+    "multiple_lines",
+    "internet_service",
+    "online_security",
+    "online_backup",
+    "device_protection",
+    "tech_support",
+    "streaming_tv",
+    "streaming_movies",
+    "contract",
+    "paperless_billing",
+    "payment_method",
+    "monthly_charges",
+    "total_charges"
+   ],
+   "fair": false,
+   "family": "boost",
+   "guess": 0.734685598377282,
+   "score": 0.7925963488843814,
+   "mistakes": 1011,
+   "each": [
+    0.8912203202650469,
+    0.5194954128440367
+   ],
+   "confusion": [
+    3231,
+    391,
+    620,
+    688
+   ],
+   "wall": {
+    "kind": "columns",
+    "shared": 0.7665677546983185,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7981744421906694
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.7950304259634888
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.7925963488843814
+     }
+    ],
+    "curve": [
+     {
+      "rows": 591,
+      "seen": 0.9607445008460237,
+      "new": 0.7724137931034483
+     },
+     {
+      "rows": 1183,
+      "seen": 0.9105663567202029,
+      "new": 0.7782961460446247
+     },
+     {
+      "rows": 1972,
+      "seen": 0.8766734279918864,
+      "new": 0.7894523326572008
+     },
+     {
+      "rows": 2958,
+      "seen": 0.8563894523326573,
+      "new": 0.7892494929006085
+     },
+     {
+      "rows": 3944,
+      "seen": 0.8465010141987831,
+      "new": 0.7949290060851927
+     }
+    ],
+    "double": {
+     "value": 0.005476673427991886,
+     "low": -0.0014198782961460446,
+     "high": 0.012373225152129817,
+     "sure": 0.926
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.7990872210953347
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.7925963488843814
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.7773833671399595
+     }
+    ],
+    "spread": 0.005578093306288001
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 192
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 8
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 0
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 0
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 0
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 459
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 350
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 2
+    }
+   ],
+   "bugs": [
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Contract is Month-to-month",
+     "numbers": {
+      "rows": 2715,
+      "share": 0.550709939148073,
+      "wrong": 866,
+      "error": 0.3187845303867403,
+      "rest": 0.0708803611738149,
+      "extra": 673.0598194130924,
+      "expected": 0.2887703687523672,
+      "p": 1.7549107711719598e-101,
+      "z": 21.354918628717233
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "contract"
+     ],
+     "best_fix": "focus",
+     "worth": 673.0598194130924
+    },
+    {
+     "id": "class1",
+     "kind": "class",
+     "title": "\u201cYes\u201d is often missed",
+     "class": 1,
+     "instead": "No",
+     "numbers": {
+      "rows": 1308,
+      "share": 0.2653144016227181,
+      "wrong": 628,
+      "error": 0.4805045871559633,
+      "rest": 0.10877967973495306,
+      "extra": 486.21617890668136,
+      "expected": 0.29627019397240306,
+      "p": 5.535477621178088e-178,
+      "z": 28.421177366145745
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "cut",
+     "worth": 486.21617890668136
+    },
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 738,
+      "share": 0.14969574036511157,
+      "wrong": 364,
+      "error": 0.4932249322493225,
+      "rest": 0.15708492366412213,
+      "extra": 248.07132633587787,
+      "expected": 0.43880622753515525,
+      "p": 4.186950461669327e-96,
+      "z": 20.768318367529453
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "pairs",
+     "worth": 248.07132633587787
+    },
+    {
+     "id": "spot2",
+     "kind": "segment",
+     "title": "Monthly charges from 70.55",
+     "numbers": {
+      "rows": 2467,
+      "share": 0.5004056795131846,
+      "wrong": 624,
+      "error": 0.25273611674098095,
+      "rest": 0.16199756394640683,
+      "extra": 223.85200974421437,
+      "expected": 0.23296481874600558,
+      "p": 1.9688668597034267e-15,
+      "z": 7.856894777758205
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "monthly_charges"
+     ],
+     "best_fix": "focus",
+     "worth": 223.85200974421437
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 192,
+      "share": 0.03894523326572008,
+      "wrong": 192,
+      "extra": 192.0
+     },
+     "where": {
+      "text": "streaming movies is Yes and contract is One year",
+      "rows": 480,
+      "share": 0.0973630831643002,
+      "wrong": 43,
+      "error": 0.08958333333333333,
+      "rest": 0.03348314606741573,
+      "extra": 26.92808988764045,
+      "expected": 0.08958333333333333,
+      "p": 7.905170153723813e-10,
+      "z": 6.035875209313625
+     },
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 192.0
+    },
+    {
+     "id": "twins",
+     "kind": "twin",
+     "title": "Same inputs, different answers",
+     "numbers": {
+      "rows": 20,
+      "share": 0.004056795131845842,
+      "wrong": 9,
+      "extra": 9.0
+     },
+     "fixes": [],
+     "best_fix": null,
+     "worth": 9.0
+    }
+   ],
+   "fixes": [
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": 0.002434077079107505,
+      "low": -0.002332657200811359,
+      "high": 0.007505070993914807,
+      "sure": 0.838
+     },
+     "repaired": 126,
+     "broken": 124,
+     "helps": "open"
+    },
+    {
+     "id": "line",
+     "name": "Logistic regression",
+     "text": "Straight rules only. Hard to fool with little data.",
+     "change": {
+      "family": "line"
+     },
+     "gain": {
+      "value": 0.005578093306288032,
+      "low": -0.0007124746450304258,
+      "high": 0.01187119675456389,
+      "sure": 0.95
+     },
+     "repaired": 184,
+     "broken": 168,
+     "helps": "open"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.0058823529411764705,
+      "low": 0.002028397565922921,
+      "high": 0.009837728194726166,
+      "sure": 0.999
+     },
+     "repaired": 90,
+     "broken": 78,
+     "helps": "yes"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": 0.006490872210953347,
+      "low": 0.0018255578093306288,
+      "high": 0.01125760649087221,
+      "sure": 1.0
+     },
+     "repaired": 113,
+     "broken": 95,
+     "helps": "yes"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": -0.015212981744421906,
+      "low": -0.020692190669371197,
+      "high": -0.009432048681541582,
+      "sure": 0.0
+     },
+     "repaired": 142,
+     "broken": 237,
+     "helps": "no"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": -0.0012170385395537525,
+      "low": -0.00486815415821501,
+      "high": 0.002535496957403651,
+      "sure": 0.283
+     },
+     "repaired": 86,
+     "broken": 102,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.011054766734279919,
+      "low": -0.018463488843813387,
+      "high": -0.0035496957403651115,
+      "sure": 0.001
+     },
+     "repaired": 192,
+     "broken": 268,
+     "helps": "no"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": 0.0011156186612576065,
+      "low": -0.0034482758620689655,
+      "high": 0.006186612576064909,
+      "sure": 0.68
+     },
+     "repaired": 133,
+     "broken": 144,
+     "helps": "open"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1",
+       "spot2"
+      ]
+     },
+     "gain": {
+      "value": 0.0017241379310344827,
+      "low": -0.002434077079107505,
+      "high": 0.006186612576064909,
+      "sure": 0.809
+     },
+     "repaired": 104,
+     "broken": 96,
+     "helps": "open"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": -0.0015212981744421906,
+      "low": -0.006490872210953347,
+      "high": 0.0033493914807302206,
+      "sure": 0.281
+     },
+     "repaired": 127,
+     "broken": 123,
+     "helps": "open"
+    }
+   ],
+   "steps": [
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": 0.006490872210953347,
+      "low": 0.0018255578093306288,
+      "high": 0.01125760649087221,
+      "sure": 1.0
+     },
+     "taken": true,
+     "score": 0.7990872210953347
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.002535496957403651,
+      "low": -0.0017241379310344827,
+      "high": 0.006288032454361055,
+      "sure": 0.884
+     },
+     "taken": false,
+     "score": 0.8016227180527383
+    },
+    {
+     "id": "line",
+     "name": "Logistic regression",
+     "change": {
+      "family": "line"
+     },
+     "gain": {
+      "value": -0.00030425963488843813,
+      "low": -0.006592292089249493,
+      "high": 0.006290567951318456,
+      "sure": 0.476
+     },
+     "taken": false,
+     "score": 0.7987829614604463
+    },
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": -0.0012170385395537525,
+      "low": -0.005679513184584178,
+      "high": 0.0035496957403651115,
+      "sure": 0.306
+     },
+     "taken": false,
+     "score": 0.7978701825557809
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "change": {
+      "focus": [
+       "spot1",
+       "spot2"
+      ]
+     },
+     "gain": {
+      "value": -0.0011156186612576065,
+      "low": -0.004259634888438134,
+      "high": 0.002231237322515213,
+      "sure": 0.251
+     },
+     "taken": false,
+     "score": 0.797971602434077
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": 0.0030425963488843813,
+      "low": -0.0014224137931034481,
+      "high": 0.007809330628803245,
+      "sure": 0.921
+     },
+     "taken": true,
+     "score": 0.8021298174442191
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": -0.0018255578093306288,
+      "low": -0.00436105476673428,
+      "high": 0.0008138945233265697,
+      "sure": 0.089
+     },
+     "taken": false,
+     "score": 0.8003042596348885
+    }
+   ],
+   "recipe": {
+    "family": "boost",
+    "size": "simple",
+    "pairs": true
+   },
+   "recipe_text": [
+    "Boosted trees",
+    "Simple size",
+    "pairs of columns added"
+   ],
+   "left": [
+    {
+     "title": "contract is Month-to-month",
+     "numbers": {
+      "rows": 2715,
+      "share": 0.550709939148073,
+      "wrong": 824,
+      "error": 0.3033149171270718,
+      "rest": 0.06862302483069978,
+      "extra": 637.1884875846501,
+      "expected": 0.300959730129695,
+      "p": 2.312035295095796e-94,
+      "z": 20.574718488176277
+     },
+     "blind": false
+    },
+    {
+     "title": "monthly charges from 70.55",
+     "numbers": {
+      "rows": 2467,
+      "share": 0.5004056795131846,
+      "wrong": 602,
+      "error": 0.24381840291852452,
+      "rest": 0.1518473406414941,
+      "extra": 226.89261063743405,
+      "expected": 0.24102841972625513,
+      "p": 2.645791455922168e-16,
+      "z": 8.104608041676068
+     },
+     "blind": false
+    }
+   ],
+   "sealed": {
+    "rows": 2113,
+    "before": 0.8035967818267865,
+    "after": 0.8121154756270705,
+    "gain": {
+     "value": 0.008518693800283956,
+     "low": -0.001893043066729768,
+     "high": 0.018469001419782288,
+     "sure": 0.949
+    },
+    "repaired": 67,
+    "broken": 49,
+    "p": 0.11408316540850279,
+    "same": false,
+    "groups": {
+     "spot1": {
+      "rows": 1160,
+      "before": 0.3025862068965517,
+      "after": 0.2879310344827586,
+      "rest": 0.06715634837355719,
+      "confirmed": true
+     },
+     "class1": {
+      "rows": 561,
+      "before": 0.46702317290552586,
+      "after": 0.4777183600713012,
+      "rest": 0.09858247422680412,
+      "confirmed": true
+     },
+     "spot2": {
+      "rows": 1024,
+      "before": 0.2255859375,
+      "after": 0.212890625,
+      "rest": 0.1689623507805326,
+      "confirmed": true
+     }
+    },
+    "each_before": [
+     0.9014175257731959,
+     0.5329768270944741
+    ],
+    "each_after": [
+     0.916881443298969,
+     0.5222816399286988
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.8121154756270705
+     },
+     {
+      "share": 0.95,
+      "right": 0.8295964125560538
+     },
+     {
+      "share": 0.9,
+      "right": 0.8416622830089426
+     },
+     {
+      "share": 0.85,
+      "right": 0.8524498886414253
+     },
+     {
+      "share": 0.8,
+      "right": 0.8674556213017751
+     },
+     {
+      "share": 0.7,
+      "right": 0.8918187964841109
+     },
+     {
+      "share": 0.6,
+      "right": 0.9139700078926598
+     },
+     {
+      "share": 0.5,
+      "right": 0.9270833333333334
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {},
+   "opened": 1
+  },
+  "parcels": {
+   "target": "result",
+   "classes": [
+    "customs",
+    "late",
+    "on time"
+   ],
+   "counts": [
+    171,
+    3044,
+    3785
+   ],
+   "rows": 7000,
+   "work": 4900,
+   "sealed_rows": 2100,
+   "columns": [
+    "depot",
+    "carrier",
+    "service",
+    "region",
+    "weight_kg",
+    "distance_km",
+    "stops",
+    "hour"
+   ],
+   "fair": false,
+   "family": "boost",
+   "guess": 0.5406122448979592,
+   "score": 0.7935714285714286,
+   "mistakes": 1002,
+   "each": [
+    0.04583333333333333,
+    0.7639605818864383,
+    0.8512646281615704
+   ],
+   "confusion": [
+    8,
+    91,
+    21,
+    12,
+    1633,
+    486,
+    6,
+    386,
+    2257
+   ],
+   "wall": {
+    "kind": "rows",
+    "shared": 0.6217564870259481,
+    "kinds": [
+     {
+      "id": "line",
+      "name": "Logistic regression",
+      "score": 0.7187755102040816
+     },
+     {
+      "id": "forest",
+      "name": "Random forest",
+      "score": 0.794795918367347
+     },
+     {
+      "id": "boost",
+      "name": "Boosted trees",
+      "score": 0.7935714285714286
+     }
+    ],
+    "curve": [
+     {
+      "rows": 588,
+      "seen": 0.9979591836734695,
+      "new": 0.7563265306122449
+     },
+     {
+      "rows": 1176,
+      "seen": 0.971938775510204,
+      "new": 0.7785714285714286
+     },
+     {
+      "rows": 1960,
+      "seen": 0.9395918367346938,
+      "new": 0.7871428571428571
+     },
+     {
+      "rows": 2940,
+      "seen": 0.9070748299319729,
+      "new": 0.7857142857142857
+     },
+     {
+      "rows": 3920,
+      "seen": 0.8860714285714286,
+      "new": 0.7955102040816326
+     }
+    ],
+    "double": {
+     "value": 0.00836734693877551,
+     "low": 0.0008112244897959187,
+     "high": 0.01693877551020408,
+     "sure": 0.986
+    },
+    "sizes": [
+     {
+      "id": "simple",
+      "name": "Simple",
+      "score": 0.7986734693877551
+     },
+     {
+      "id": "normal",
+      "name": "Normal",
+      "score": 0.7935714285714286
+     },
+     {
+      "id": "deep",
+      "name": "Large",
+      "score": 0.7801020408163265
+     }
+    ],
+    "spread": 0.001224489795918382
+   },
+   "causes": [
+    {
+     "id": "label",
+     "name": "Suspicious answer",
+     "text": "Two strong models are sure of another answer. The answer in the table may be wrong.",
+     "count": 130
+    },
+    {
+     "id": "twin",
+     "name": "Same inputs, other answer",
+     "text": "Another row has exactly the same inputs and a different answer. No model can get both right.",
+     "count": 0
+    },
+    {
+     "id": "code",
+     "name": "Hidden or missing value",
+     "text": "A column is empty here, or holds a code such as 999.",
+     "count": 162
+    },
+    {
+     "id": "class",
+     "name": "Rare outcome missed",
+     "text": "The true answer is rare, and the model chose a more common one.",
+     "count": 96
+    },
+    {
+     "id": "odd",
+     "name": "Unusual row",
+     "text": "Hardly any other row looks like this one.",
+     "count": 37
+    },
+    {
+     "id": "segment",
+     "name": "Weak spot",
+     "text": "The row belongs to a group in which the model is often wrong.",
+     "count": 279
+    },
+    {
+     "id": "close",
+     "name": "Close call",
+     "text": "Two answers were almost equally likely. The columns do not tell them apart.",
+     "count": 188
+    },
+    {
+     "id": "other",
+     "name": "Sure and wrong",
+     "text": "The model was sure, and nothing unusual was found.",
+     "count": 110
+    }
+   ],
+   "bugs": [
+    {
+     "id": "close",
+     "kind": "close",
+     "title": "Close calls",
+     "numbers": {
+      "rows": 586,
+      "share": 0.11959183673469388,
+      "wrong": 274,
+      "error": 0.4684300341296928,
+      "rest": 0.1708391284191006,
+      "extra": 174.38827074640704,
+      "expected": 0.43462978302398975,
+      "p": 6.485564072828465e-63,
+      "z": 16.700619385428016
+     },
+     "fixes": [
+      "cut",
+      "pairs"
+     ],
+     "best_fix": "cut",
+     "worth": 174.38827074640704
+    },
+    {
+     "id": "spot2",
+     "kind": "segment",
+     "title": "Depot is Karachi",
+     "numbers": {
+      "rows": 987,
+      "share": 0.20142857142857143,
+      "wrong": 342,
+      "error": 0.34599797365754814,
+      "rest": 0.17122412471249682,
+      "extra": 172.50178890876566,
+      "expected": 0.28358095054237303,
+      "p": 3.983927073115936e-34,
+      "z": 12.123108600808296
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "depot"
+     ],
+     "best_fix": "pairs",
+     "worth": 172.50178890876566
+    },
+    {
+     "id": "labels",
+     "kind": "label",
+     "title": "Answers that may be wrong",
+     "numbers": {
+      "rows": 130,
+      "share": 0.026530612244897958,
+      "wrong": 130,
+      "extra": 130.0
+     },
+     "where": {
+      "text": "depot is Karachi and service is normal",
+      "rows": 636,
+      "share": 0.12979591836734694,
+      "wrong": 43,
+      "error": 0.06761006289308176,
+      "rest": 0.020403377110694183,
+      "extra": 30.0234521575985,
+      "expected": 0.06761006289308176,
+      "p": 2.4151837435926953e-12,
+      "z": 6.910474064399854
+     },
+     "fixes": [
+      "clean",
+      "reviewed"
+     ],
+     "best_fix": "clean",
+     "worth": 130.0
+    },
+    {
+     "id": "spot4",
+     "kind": "segment",
+     "title": "Distance km from 456 and stops below 5",
+     "numbers": {
+      "rows": 1592,
+      "share": 0.3248979591836735,
+      "wrong": 414,
+      "error": 0.2600502512562814,
+      "rest": 0.18062273276904475,
+      "extra": 126.44860943168074,
+      "expected": 0.23854229097379,
+      "p": 6.233704245859044e-11,
+      "z": 6.433529864238753
+     },
+     "blind": false,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "distance_km",
+      "stops"
+     ],
+     "best_fix": "pairs",
+     "worth": 126.44860943168074
+    },
+    {
+     "id": "class0",
+     "kind": "class",
+     "title": "\u201ccustoms\u201d is often missed",
+     "class": 0,
+     "instead": "late",
+     "numbers": {
+      "rows": 120,
+      "share": 0.024489795918367346,
+      "wrong": 114,
+      "error": 0.9541666666666667,
+      "rest": 0.18765690376569039,
+      "extra": 91.98117154811715,
+      "expected": 0.22153220400586868,
+      "p": 1.3164076265536473e-93,
+      "z": 20.490205163240063
+     },
+     "fixes": [
+      "balance",
+      "cut"
+     ],
+     "best_fix": "cut",
+     "worth": 91.98117154811715
+    },
+    {
+     "id": "spot1",
+     "kind": "segment",
+     "title": "Service is express and region is island",
+     "numbers": {
+      "rows": 246,
+      "share": 0.05020408163265306,
+      "wrong": 126,
+      "error": 0.5142276422764228,
+      "rest": 0.19015900300816502,
+      "extra": 79.72088525999142,
+      "expected": 0.3184615217614036,
+      "p": 9.633258055475092e-35,
+      "z": 12.238883291186514
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "service",
+      "region"
+     ],
+     "best_fix": "pairs",
+     "worth": 79.72088525999142
+    },
+    {
+     "id": "spot3",
+     "kind": "segment",
+     "title": "Weight kg is 999 and distance km from 98",
+     "numbers": {
+      "rows": 539,
+      "share": 0.11,
+      "wrong": 178,
+      "error": 0.3293135435992579,
+      "rest": 0.19124054116028433,
+      "extra": 74.42134831460676,
+      "expected": 0.2698084020439669,
+      "p": 3.9578453795326265e-14,
+      "z": 7.4717139968192665
+     },
+     "blind": true,
+     "fixes": [
+      "focus",
+      "pairs"
+     ],
+     "columns": [
+      "weight_kg",
+      "distance_km"
+     ],
+     "best_fix": "pairs",
+     "worth": 74.42134831460676
+    },
+    {
+     "id": "codes",
+     "kind": "code",
+     "title": "A code is read as a number",
+     "codes": [
+      {
+       "column": "weight_kg",
+       "value": "999",
+       "rows": 609
+      }
+     ],
+     "numbers": {
+      "rows": 609,
+      "share": 0.12428571428571429,
+      "wrong": 188,
+      "error": 0.30952380952380953,
+      "rest": 0.1917967839664414,
+      "extra": 71.6957585644372,
+      "expected": 0.25661215869121046,
+      "p": 9.262638323212533e-12,
+      "z": 6.717197533633894
+     },
+     "fixes": [
+      "codes",
+      "missing"
+     ],
+     "best_fix": "codes",
+     "worth": 71.6957585644372
+    },
+    {
+     "id": "odd",
+     "kind": "odd",
+     "title": "Unusual rows",
+     "numbers": {
+      "rows": 147,
+      "share": 0.03,
+      "wrong": 44,
+      "error": 0.29931972789115646,
+      "rest": 0.2035556490637492,
+      "extra": 14.077319587628867,
+      "expected": 0.21187517615212118,
+      "p": 0.002361593650412073,
+      "z": 2.8253304805053823
+     },
+     "fixes": [
+      "simple",
+      "forest"
+     ],
+     "best_fix": "simple",
+     "worth": 14.077319587628867
+    }
+   ],
+   "fixes": [
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "text": "Many independent trees vote.",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": 0.0012244897959183673,
+      "low": -0.004285714285714286,
+      "high": 0.007244897959183674,
+      "sure": 0.656
+     },
+     "repaired": 178,
+     "broken": 154,
+     "helps": "open"
+    },
+    {
+     "id": "line",
+     "name": "Logistic regression",
+     "text": "Straight rules only. Hard to fool with little data.",
+     "change": {
+      "family": "line"
+     },
+     "gain": {
+      "value": -0.07479591836734693,
+      "low": -0.08612500000000001,
+      "high": -0.0636734693877551,
+      "sure": 0.0
+     },
+     "repaired": 303,
+     "broken": 675,
+     "helps": "no"
+    },
+    {
+     "id": "joint",
+     "name": "All three together",
+     "text": "The chances of three kinds of model are averaged.",
+     "change": {
+      "family": "joint"
+     },
+     "gain": {
+      "value": 0.0003061224489795918,
+      "low": -0.005306122448979592,
+      "high": 0.006020408163265306,
+      "sure": 0.537
+     },
+     "repaired": 144,
+     "broken": 150,
+     "helps": "open"
+    },
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "text": "Fewer details are learned, so less noise.",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": 0.00510204081632653,
+      "low": -0.00030867346938775493,
+      "high": 0.00989795918367347,
+      "sure": 0.966
+     },
+     "repaired": 148,
+     "broken": 124,
+     "helps": "open"
+    },
+    {
+     "id": "deep",
+     "name": "Larger model",
+     "text": "More details are learned.",
+     "change": {
+      "size": "deep"
+     },
+     "gain": {
+      "value": -0.013469387755102041,
+      "low": -0.019183673469387756,
+      "high": -0.007448979591836735,
+      "sure": 0.0
+     },
+     "repaired": 158,
+     "broken": 218,
+     "helps": "no"
+    },
+    {
+     "id": "codes",
+     "name": "Read codes as missing",
+     "text": "999 in weight_kg is not a number.",
+     "change": {
+      "codes": true
+     },
+     "gain": {
+      "value": 0.0009183673469387755,
+      "low": -0.0032678571428571427,
+      "high": 0.004897959183673469,
+      "sure": 0.679
+     },
+     "repaired": 115,
+     "broken": 99,
+     "helps": "open"
+    },
+    {
+     "id": "missing",
+     "name": "Mark missing values",
+     "text": "An extra column says where a value is missing.",
+     "change": {
+      "missing": true,
+      "codes": true
+     },
+     "gain": {
+      "value": 0.0009183673469387755,
+      "low": -0.0032678571428571427,
+      "high": 0.004897959183673469,
+      "sure": 0.679
+     },
+     "repaired": 115,
+     "broken": 99,
+     "helps": "open"
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "text": "Rows whose answer is probably wrong are not used for training. They still count in every test.",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.002551020408163265,
+      "low": -0.001836734693877551,
+      "high": 0.006941326530612243,
+      "sure": 0.856
+     },
+     "repaired": 115,
+     "broken": 105,
+     "helps": "open"
+    },
+    {
+     "id": "balance",
+     "name": "Rare outcomes count more",
+     "text": "Mistakes on rare outcomes cost more during training.",
+     "change": {
+      "balance": true
+     },
+     "gain": {
+      "value": -0.013061224489795919,
+      "low": -0.018165816326530613,
+      "high": -0.00826530612244898,
+      "sure": 0.0
+     },
+     "repaired": 109,
+     "broken": 165,
+     "helps": "no"
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "text": "Products, differences and ratios of the five strongest numbers.",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.005306122448979592,
+      "low": -0.010614795918367347,
+      "high": -0.0005102040816326531,
+      "sure": 0.016
+     },
+     "repaired": 143,
+     "broken": 165,
+     "helps": "no"
+    },
+    {
+     "id": "focus",
+     "name": "Weak spots count more",
+     "text": "Rows in the weak spots weigh 2.5 times as much during training.",
+     "change": {
+      "focus": [
+       "spot1",
+       "spot2",
+       "spot3",
+       "spot4"
+      ]
+     },
+     "gain": {
+      "value": -0.011224489795918367,
+      "low": -0.016839285714285716,
+      "high": -0.005507653061224492,
+      "sure": 0.0
+     },
+     "repaired": 145,
+     "broken": 186,
+     "helps": "no"
+    },
+    {
+     "id": "cut",
+     "name": "Move the decision limits",
+     "text": "The chance that is needed for each answer is chosen on training rows.",
+     "change": {
+      "cut": true
+     },
+     "gain": {
+      "value": -0.004387755102040816,
+      "low": -0.00816326530612245,
+      "high": -0.0006096938775510226,
+      "sure": 0.015
+     },
+     "repaired": 64,
+     "broken": 80,
+     "helps": "no"
+    }
+   ],
+   "steps": [
+    {
+     "id": "simple",
+     "name": "Simpler model",
+     "change": {
+      "size": "simple"
+     },
+     "gain": {
+      "value": 0.00510204081632653,
+      "low": -0.00030867346938775493,
+      "high": 0.00989795918367347,
+      "sure": 0.966
+     },
+     "taken": true,
+     "score": 0.7986734693877551
+    },
+    {
+     "id": "clean",
+     "name": "Leave out suspicious answers",
+     "change": {
+      "clean": true
+     },
+     "gain": {
+      "value": 0.0005102040816326531,
+      "low": -0.002655612244897959,
+      "high": 0.0038775510204081634,
+      "sure": 0.623
+     },
+     "taken": false,
+     "score": 0.7991836734693878
+    },
+    {
+     "id": "forest",
+     "name": "Random forest",
+     "change": {
+      "family": "forest"
+     },
+     "gain": {
+      "value": -0.007551020408163266,
+      "low": -0.012959183673469387,
+      "high": -0.0023443877551020433,
+      "sure": 0.002
+     },
+     "taken": false,
+     "score": 0.7911224489795918
+    },
+    {
+     "id": "codes",
+     "name": "Read codes as missing",
+     "change": {
+      "codes": true
+     },
+     "gain": {
+      "value": 0.0014285714285714286,
+      "low": -0.0027551020408163266,
+      "high": 0.0054107142857142835,
+      "sure": 0.737
+     },
+     "taken": false,
+     "score": 0.8001020408163265
+    },
+    {
+     "id": "missing",
+     "name": "Mark missing values",
+     "change": {
+      "missing": true,
+      "codes": true
+     },
+     "gain": {
+      "value": 0.0014285714285714286,
+      "low": -0.0027551020408163266,
+      "high": 0.0054107142857142835,
+      "sure": 0.737
+     },
+     "taken": false,
+     "score": 0.8001020408163265
+    },
+    {
+     "id": "pairs",
+     "name": "Add pairs of columns",
+     "change": {
+      "pairs": true
+     },
+     "gain": {
+      "value": -0.003775510204081633,
+      "low": -0.007653061224489796,
+      "high": 0.0003061224489795918,
+      "sure": 0.035
+     },
+     "taken": false,
+     "score": 0.7948979591836735
+    }
+   ],
+   "recipe": {
+    "family": "boost",
+    "size": "simple"
+   },
+   "recipe_text": [
+    "Boosted trees",
+    "Simple size"
+   ],
+   "left": [
+    {
+     "title": "service is express and region is island",
+     "numbers": {
+      "rows": 246,
+      "share": 0.05020408163265306,
+      "wrong": 126,
+      "error": 0.5142276422764228,
+      "rest": 0.1847872797593468,
+      "extra": 81.04232917920069,
+      "expected": 0.30560385809852486,
+      "p": 1.7939451568888007e-36,
+      "z": 12.558112703553164
+     },
+     "blind": true
+    },
+    {
+     "title": "depot is Karachi",
+     "numbers": {
+      "rows": 987,
+      "share": 0.20142857142857143,
+      "wrong": 322,
+      "error": 0.3262411347517731,
+      "rest": 0.16981855353948377,
+      "extra": 154.38908765652954,
+      "expected": 0.2907172701544063,
+      "p": 3.2622059254210707e-28,
+      "z": 10.951655514542715
+     },
+     "blind": false
+    },
+    {
+     "title": "weight kg is 999 and distance km from 98",
+     "numbers": {
+      "rows": 539,
+      "share": 0.11,
+      "wrong": 164,
+      "error": 0.3051948051948052,
+      "rest": 0.18848887869754644,
+      "extra": 62.90449438202246,
+      "expected": 0.29929699285060357,
+      "p": 9.177129111105317e-11,
+      "z": 6.37451522573157
+     },
+     "blind": false
+    },
+    {
+     "title": "distance km from 456 and stops below 5",
+     "numbers": {
+      "rows": 1592,
+      "share": 0.3248979591836735,
+      "wrong": 393,
+      "error": 0.24685929648241206,
+      "rest": 0.17941354292623943,
+      "extra": 107.37363966142684,
+      "expected": 0.2832068381168686,
+      "p": 1.7527093461332338e-08,
+      "z": 5.514113733731017
+     },
+     "blind": false
+    }
+   ],
+   "sealed": {
+    "rows": 2100,
+    "before": 0.8004761904761905,
+    "after": 0.7980952380952381,
+    "gain": {
+     "value": -0.002380952380952381,
+     "low": -0.012380952380952381,
+     "high": 0.007154761904761894,
+     "sure": 0.322
+    },
+    "repaired": 57,
+    "broken": 62,
+    "p": 0.7140263124847863,
+    "same": false,
+    "groups": {
+     "spot2": {
+      "rows": 433,
+      "before": 0.3394919168591224,
+      "after": 0.3210161662817552,
+      "rest": 0.16316736652669467,
+      "confirmed": true
+     },
+     "spot4": {
+      "rows": 649,
+      "before": 0.27889060092449924,
+      "after": 0.27580893682588603,
+      "rest": 0.1640248104755341,
+      "confirmed": true
+     },
+     "class0": {
+      "rows": 51,
+      "before": 0.9607843137254902,
+      "after": 1.0,
+      "rest": 0.1805758906783797,
+      "confirmed": true
+     },
+     "spot1": {
+      "rows": 111,
+      "before": 0.4504504504504504,
+      "after": 0.4144144144144144,
+      "rest": 0.18552036199095023,
+      "confirmed": true
+     },
+     "spot3": {
+      "rows": 229,
+      "before": 0.30567685589519655,
+      "after": 0.31441048034934493,
+      "rest": 0.18653126670229825,
+      "confirmed": true
+     },
+     "codes": {
+      "rows": 260,
+      "before": 0.29230769230769227,
+      "after": 0.2961538461538461,
+      "rest": 0.18641304347826088,
+      "confirmed": true
+     }
+    },
+    "each_before": [
+     0.0392156862745098,
+     0.7886089813800657,
+     0.8441901408450704
+    ],
+    "each_after": [
+     0.0,
+     0.7798466593647316,
+     0.8485915492957746
+    ],
+    "keep": [
+     {
+      "share": 1.0,
+      "right": 0.7980952380952381
+     },
+     {
+      "share": 0.95,
+      "right": 0.8150375939849624
+     },
+     {
+      "share": 0.9,
+      "right": 0.8285714285714286
+     },
+     {
+      "share": 0.85,
+      "right": 0.8397759103641457
+     },
+     {
+      "share": 0.8,
+      "right": 0.8541666666666666
+     },
+     {
+      "share": 0.7,
+      "right": 0.8714285714285714
+     },
+     {
+      "share": 0.6,
+      "right": 0.8849206349206349
+     },
+     {
+      "share": 0.5,
+      "right": 0.9076190476190477
+     }
+    ]
+   },
+   "notes": [],
+   "codes": {
+    "weight_kg": 999.0
+   },
+   "opened": 1
+  }
+ },
+ "truth": {
+  "flagged": 130,
+  "flagged_wrong": 49,
+  "all_wrong": 246,
+  "work": 4900,
+  "shares": {
+   "blind": 0.051,
+   "rare": 0.024428571428571428,
+   "labels": 0.05,
+   "scale": 0.12414285714285714
+  },
+  "after_against_table": 0.8057142857142857,
+  "after_against_truth": 0.84,
+  "karachi": 54
+ }
+}
